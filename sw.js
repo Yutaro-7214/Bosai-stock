@@ -1,13 +1,13 @@
-/* BOSAI STOCK V1.0.0 */
-'use strict';
+/* BOSAI STOCK V1.0.1 */
 
-const CACHE = 'bosai-stock-v100-shell';
+const CACHE = 'bosai-stock-v101-shell';
+
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './icon-192-1.png',
+  './icon-512-1.png'
 ];
 
 self.addEventListener('install', event => {
@@ -67,7 +67,10 @@ self.addEventListener('fetch', event => {
     );
   } else {
     event.respondWith(
-      fetch(req).catch(() => caches.match(req))
+      fetch(req).catch(async () =>
+        await caches.match(req) ||
+        new Response('', { status: 503 })
+      )
     );
   }
 });
@@ -83,6 +86,7 @@ self.addEventListener('notificationclick', event => {
       const active = clients.find(c =>
         c.url.startsWith(self.registration.scope)
       );
+
       return active
         ? active.focus()
         : self.clients.openWindow(
