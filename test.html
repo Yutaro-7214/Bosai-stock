@@ -66,11 +66,22 @@
 .lot-label{display:block;font-size:11px;font-weight:700;color:#4c6458;margin-bottom:4px}.rolling-editor #rolling-add-lot{margin-top:8px}
 .rolling-copy{display:block;margin-left:auto;padding:5px 2px 0}.item .actions button{min-height:44px}
 @media(max-width:350px){.lot-row{grid-template-columns:minmax(50px,0.7fr) minmax(115px,1.5fr) 36px;gap:4px}.lot-row input{padding:6px;font-size:13px}}
+
+.decrease-preview{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;background:#f8f5f3;border:1px solid var(--line);padding:13px 10px;border-radius:12px;margin:15px 0;text-align:center}
+.decrease-preview small,.decrease-preview strong{display:block;overflow-wrap:anywhere}.decrease-preview strong{font-size:23px;font-weight:800;color:var(--red-dark);line-height:1.3;margin-top:5px}
+.decrease-preview span{color:var(--muted);font-size:18px}
+
+.water-home{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;margin:12px 0;padding:14px;border-radius:14px;border:1px solid #c9dbe2;background:#f3f9fc;color:#285365;min-height:62px;overflow-wrap:anywhere}
+.water-home b,.water-home small{display:block}.water-home small{color:#52646d;margin-top:3px}.water-home-body{display:block;flex:1;min-width:0}.water-home-numbers{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;margin-top:9px}.water-home-numbers strong{font-size:24px;line-height:1.2;font-weight:800}.water-meter{display:block;height:8px;border-radius:8px;background:#dceaf0;overflow:hidden;margin:8px 0}.water-meter i{display:block;height:100%;background:#317a94;border-radius:8px}
+.water-short{background:#fff5e6;border-color:#e9c88e;color:#8a4b0c}.water-short .water-meter{background:#f1dfc4}.water-short .water-meter i{background:#ad6d1c}.water-ok{background:#eaf7ef;border-color:#bcdfc9;color:#276748}.water-ok .water-meter{background:#d4eadb}.water-ok .water-meter i{background:#36815a}
+.water-open{font-size:16px;font-weight:800;flex:none}.water-home .badge{margin:0;font-size:11px}.water-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.water-detail-grid>div{border-radius:10px;background:#f3f7f9;padding:12px 10px}.water-detail-grid small,.water-detail-grid strong{display:block;overflow-wrap:anywhere}.water-detail-grid strong{font-size:23px;color:#285365;margin-top:5px;line-height:1.2;font-weight:800}.water-result{padding:10px 12px;border:1px solid;border-radius:10px;margin-bottom:10px;font-weight:700}.water-result strong{font-size:22px}
+.water-capacity{background:#f3f9fc;border:1px solid #c9dbe2;border-radius:12px;padding:12px;margin:12px 0}.water-capacity label{margin:0 0 6px}.water-capacity .note{margin:6px 0 0}.water-capacity #water-unit-feedback{color:#98530e;font-weight:700}
+#page-water a{color:#8f192a;text-underline-offset:2px}#shopping-water .water-home{margin-bottom:0}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header class="top"><div class="brand-logo" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M7 13a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v19H7z" stroke="white" stroke-width="2.7" stroke-linejoin="round"/><path d="M14 10V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3M8 18h24" stroke="white" stroke-width="2.7" stroke-linecap="round"/><path d="M20 21v8m-4-4h8" stroke="white" stroke-width="3.2" stroke-linecap="round"/></svg></div><div class="brand"><h1>BOSAI STOCK</h1><p>防災備蓄管理 / V1.2.3 β TEST</p></div><button id="top-settings" class="icon-btn" aria-label="設定" data-page="settings"></button></header>
+<header class="top"><div class="brand-logo" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M7 13a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v19H7z" stroke="white" stroke-width="2.7" stroke-linejoin="round"/><path d="M14 10V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3M8 18h24" stroke="white" stroke-width="2.7" stroke-linecap="round"/><path d="M20 21v8m-4-4h8" stroke="white" stroke-width="3.2" stroke-linecap="round"/></svg></div><div class="brand"><h1>BOSAI STOCK</h1><p>防災備蓄管理 / V1.2.4 β TEST</p></div><button id="top-settings" class="icon-btn" aria-label="設定" data-page="settings"></button></header>
 <p class="test-notice">TEST版：本番データとは別保存です。端末通知・新規オフライン設定は停止しています。</p>
 <aside id="disaster-panel" aria-label="地震・津波情報" data-collapsed="false">
 <strong>地震・津波情報 / 公式情報を確認</strong>
@@ -117,6 +128,12 @@
 <label for="item-rolling">管理方法</label><select id="item-rolling"><option value="normal">通常備蓄</option><option value="rolling">ローリングストック</option></select>
 <p class="note" id="rolling-mode-note" style="margin-top:5px">日常的に使いながら買い足す備蓄品に設定できます。</p>
 <div class="grid2"><div id="item-quantity-wrap"><label for="item-quantity">現在の数量</label><input id="item-quantity" type="number" min="0" max="999999" step="1" required value="1" inputmode="numeric"></div><div><label for="item-unit">単位</label><input id="item-unit" list="units" maxlength="20" required value="個"><datalist id="units"><option>個</option><option>本</option><option>袋</option><option>箱</option><option>缶</option><option>枚</option><option>セット</option><option>パック</option></datalist></div></div>
+<div id="item-water-capacity" class="water-capacity" hidden>
+<label for="item-water-liters">1登録単位あたりの水量（L・任意）</label>
+<div class="row"><input id="item-water-liters" type="number" inputmode="decimal" min="0.001" max="1000" step="0.001" placeholder="例：2 または 0.5"><b>L</b></div>
+<p class="note">飲料・調理用の水だけ設定。2L×6本を箱単位で登録するなら12L。容量不明・水以外・生活用水は空欄にしてください。</p>
+<p id="water-unit-feedback" class="note" role="status" hidden>単位を変更したため、水量を再確認してください。</p>
+</div>
 <label for="item-location">保管場所</label><input id="item-location" list="locations" maxlength="80" placeholder="例：2階・収納棚"><datalist id="locations"></datalist>
 <div id="item-expiry-wrap"><label for="item-expiry">賞味期限・使用期限（任意）</label><input id="item-expiry" type="date" min="1900-01-01" max="9999-12-31"><p class="note" style="margin-top:5px">期限がない用品は空欄のままで登録できます。</p></div>
 <div id="rolling-lots-editor" class="rolling-editor" hidden>
@@ -129,6 +146,42 @@
 <label for="item-memo">メモ</label><textarea id="item-memo" maxlength="1000" placeholder="購入先、内容量、使用場所など"></textarea>
 <button class="primary block" type="submit">保存する</button><button type="button" class="secondary neutral block" data-cancel>キャンセル</button><button id="item-delete" type="button" class="danger-btn block" hidden>この備蓄品を削除</button></form></div>
 </section>
+<section id="page-water" hidden>
+ <div class="toolbar"><h2>水の備蓄量</h2><button type="button" class="link" data-page="home">ホームへ</button></div>
+ <div id="water-plan-summary" class="panel" aria-live="polite"></div>
+ <div class="panel">
+  <h3>家族構成と備蓄日数</h3>
+  <form id="water-plan-form">
+   <div class="grid2">
+    <div><label for="water-adults">大人（人）</label><input id="water-adults" type="number" min="0" max="99" step="1" inputmode="numeric" required placeholder="例：2"></div>
+    <div><label for="water-children">子ども（人）</label><input id="water-children" type="number" min="0" max="99" step="1" inputmode="numeric" required value="0"></div>
+   </div>
+   <label for="water-days">備蓄日数</label><select id="water-days"><option value="3">3日分（最低目安）</option><option value="7" selected>7日分（推奨）</option><option value="14">14日分</option><option value="30">30日分</option></select>
+   <button type="submit" class="primary block">計算・設定を保存</button>
+   <button type="button" class="secondary neutral block" id="water-plan-reset" hidden>設定を解除</button>
+  </form>
+  <p class="note" style="margin-top:12px">飲料水・調理用水の備蓄目安として、乳幼児を含む登録人数に一律3L/人・日を用います。実際の飲水量の指示ではありません。ペット、個別の健康状態、ミルク等に必要な水、生活用水は別途考慮してください。</p>
+  <p class="note" style="margin-top:5px"><a href="https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html" target="_blank" rel="noopener noreferrer">農林水産省：水の備蓄目安</a> / <a href="https://www.fdma.go.jp/mission/bousai/ikusei/items/r4/ikusei007_03_1223.pdf#page=28" target="_blank" rel="noopener noreferrer">消防庁：備蓄の基本</a></p>
+ </div>
+ <div class="section-heading"><h2>登録済みの飲料水</h2><button type="button" class="link" data-water-add>＋ 登録</button></div>
+ <p class="note" style="margin-bottom:10px">水量と期限を入力した在庫のみ集計。期限が目標期間の末日より前の分は、安全側の目安として計算対象外にします。</p>
+ <div id="water-item-list"></div>
+</section>
+<section id="page-decrease" hidden>
+ <div class="panel">
+  <div class="form-title"><h2>在庫を減らす</h2><button type="button" class="link" id="decrease-close">閉じる</button></div>
+  <p id="decrease-name" style="font-weight:750;font-size:18px;margin-top:12px;overflow-wrap:anywhere"></p>
+  <div class="decrease-preview">
+   <div><small>現在の数量</small><strong id="decrease-current"></strong></div>
+   <span aria-hidden="true">→</span>
+   <div><small>記録後の数量</small><strong id="decrease-after"></strong></div>
+  </div>
+  <p id="decrease-lot" class="note"></p>
+  <p id="decrease-expired" class="copy-note" hidden>期限超過の在庫です。廃棄などによる数量の減少を記録してください。</p>
+  <button id="decrease-confirm" type="button" class="primary block" style="margin-top:16px">1 減らす</button>
+  <button id="decrease-cancel" type="button" class="secondary neutral block" style="margin-top:10px">キャンセル</button>
+ </div>
+</section>
 <section id="page-replenish" hidden>
 <div class="panel"><div class="form-title"><h2>ローリングストックを補充</h2><button type="button" class="link" data-replenish-cancel>閉じる</button></div>
 <p id="replenish-name" style="font-weight:750;margin-top:12px;overflow-wrap:anywhere"></p><p class="meta note" id="replenish-current"></p>
@@ -140,7 +193,7 @@
 </form></div></section>
 <section id="page-shopping" hidden>
 <div class="toolbar"><h2>買い物リスト</h2></div>
-<div class="panel"><div class="row between"><h3>補充が必要な備蓄品</h3><span id="shopping-auto-count" class="badge warn"></span></div><p class="note" style="margin:6px 0 14px">最低在庫数を下回るものを自動表示します。</p><div id="shopping-auto"></div></div>
+<div class="panel"><div class="row between"><h3>補充が必要な備蓄品</h3><span id="shopping-auto-count" class="badge warn"></span></div><p class="note" style="margin:6px 0 14px">最低在庫数を下回るものを自動表示します。</p><div id="shopping-auto"></div><div id="shopping-water" hidden></div></div>
 <div class="panel"><h3>手動で追加</h3><form id="shopping-form"><label class="sr-only" for="shopping-name">買うもの</label><div class="row" style="margin-top:13px"><input class="grow" id="shopping-name" required maxlength="100" placeholder="買うものを入力"><button type="submit" class="primary mini" style="margin:0;min-height:45px;flex:none">追加</button></div></form><div id="shopping-list" style="margin-top:12px"></div><button id="shopping-clear" class="secondary neutral block" style="margin-top:12px" hidden>購入済みを整理</button></div>
 </section>
 <section id="page-maintenance" hidden>
@@ -179,7 +232,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const TEST=true, KEY=TEST?"bosai-stock-test-v123":"bosai-stock-v100", SCHEMA=2, MAX_IMAGE=240000, MAX_BACKUP=60*1024*1024;
+const TEST=true, KEY=TEST?"bosai-stock-test-v124":"bosai-stock-v100", SCHEMA=2, MAX_IMAGE=240000, MAX_BACKUP=60*1024*1024;
 const CHECKS=["飲料水・食品の期限と在庫","ポータブル電源の充電状況","ジャンプスターターの充電状況","照明・防災ラジオの動作確認","衛生用品・救急用品の在庫","避難経路・家族の連絡方法"];
 const equipmentKinds=["ポータブル電源","ジャンプスターター","懐中電灯","防災ラジオ","モバイルバッテリー","その他"];
 const cats=["飲料水","食品","衛生用品","照明・電源","救急用品","その他"];
@@ -229,7 +282,36 @@ function validRolling(x){
  const canonical=mergeLots(x.lots),sum=lotSummary(canonical);
  return canonical.length===x.lots.length&&sum.quantity===x.quantity&&sum.expiry===x.expiry&&validQty(sum.quantity);
 }
-function validItem(x){return x&&typeof x.id==="string"&&x.id.length>0&&typeof x.name==="string"&&x.name.trim().length>0&&x.name.length<=100&&cats.includes(x.category)&&validQty(x.quantity)&&typeof x.unit==="string"&&!!x.unit.trim()&&x.unit.length<=20&&typeof x.location==="string"&&x.location.length<=80&&(x.expiry===""||validDay(x.expiry))&&(x.minimum===null||validQty(x.minimum))&&typeof x.memo==="string"&&x.memo.length<=1000&&validStamp(x.createdAt)&&validStamp(x.updatedAt)&&(x.photoId===undefined||x.photoId===""||validPhotoRef(x.photoId))&&validRolling(x)}
+const WATER_DAYS=[3,7,14,30],WATER_PER_PERSON_ML=3000;
+function validWaterPlan(p){
+ return !!p&&Number.isInteger(p.adults)&&p.adults>=0&&p.adults<=99&&Number.isInteger(p.children)&&p.children>=0&&p.children<=99&&p.adults+p.children>=1&&p.adults+p.children<=99&&WATER_DAYS.includes(p.days);
+}
+function validWaterMl(n){return Number.isSafeInteger(n)&&n>=1&&n<=1000000}
+function waterItemInfo(x,today,end){
+ const result={eligible:0,expiring:0,expired:0,undated:0,unknown:0};
+ if(x.category!=="飲料水"||x.quantity<1)return result;
+ if(!validWaterMl(x.waterMl)){result.unknown=1;return result}
+ const lots=isRolling(x)?mergeLots(x.lots):[{quantity:x.quantity,expiry:x.expiry}];
+ for(const lot of lots){
+  const ml=lot.quantity*x.waterMl;
+  if(!lot.expiry)result.undated+=ml;
+  else if(lot.expiry<today)result.expired+=ml;
+  else if(lot.expiry<end)result.expiring+=ml;
+  else result.eligible+=ml;
+ }
+ return result;
+}
+function waterBalance(items,plan,today=localDay()){
+ const p=validWaterPlan(plan)?plan:null;
+ const end=p?new Date(Date.parse(today+"T00:00:00Z")+(p.days-1)*86400000).toISOString().slice(0,10):today;
+ const totals={eligible:0,expiring:0,expired:0,undated:0,unknown:0};
+ for(const x of items){const r=waterItemInfo(x,today,end);for(const k of Object.keys(totals))totals[k]+=r[k]}
+ const people=p?p.adults+p.children:0,required=p?people*p.days*WATER_PER_PERSON_ML:0;
+ return {...totals,plan:p,people,end,required,shortfall:p?Math.max(0,required-totals.eligible):0};
+}
+function liters(ml){return (ml/1000).toLocaleString("ja-JP",{maximumFractionDigits:3})}
+function capacityFromLiters(v){if(v==="")return undefined;const l=Number(v),ml=Math.round(l*1000);return Number.isFinite(l)&&validWaterMl(ml)&&Math.abs(l*1000-ml)<0.000001?ml:NaN}
+function validItem(x){return x&&typeof x.id==="string"&&x.id.length>0&&typeof x.name==="string"&&x.name.trim().length>0&&x.name.length<=100&&cats.includes(x.category)&&validQty(x.quantity)&&typeof x.unit==="string"&&!!x.unit.trim()&&x.unit.length<=20&&typeof x.location==="string"&&x.location.length<=80&&(x.expiry===""||validDay(x.expiry))&&(x.minimum===null||validQty(x.minimum))&&typeof x.memo==="string"&&x.memo.length<=1000&&validStamp(x.createdAt)&&validStamp(x.updatedAt)&&(x.photoId===undefined||x.photoId===""||validPhotoRef(x.photoId))&&validRolling(x)&&(x.waterMl===undefined||x.category==="飲料水"&&validWaterMl(x.waterMl))}
 function validShopping(x){return x&&typeof x.id==="string"&&x.id.length>0&&typeof x.name==="string"&&!!x.name.trim()&&x.name.length<=100&&typeof x.done==="boolean"&&validStamp(x.createdAt)&&validStamp(x.updatedAt)}
 function validPhotoRef(s){return typeof s==="string"&&/^[A-Za-z0-9-]{1,100}$/.test(s)}
 function validImage(s){return typeof s==="string"&&s.length<=MAX_IMAGE&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)}
@@ -237,7 +319,7 @@ function validMD(s){return typeof s==="string"&&/^\d{2}-\d{2}$/.test(s)&&validDa
 function validHistory(x){return x&&validPhotoRef(x.id)&&validDay(x.date)&&["点検","充電","充電と点検"].includes(x.action)&&(x.battery===null||Number.isInteger(x.battery)&&x.battery>=0&&x.battery<=100)&&typeof x.memo==="string"&&x.memo.length<=1000&&validStamp(x.createdAt)}
 function validDevice(x){return x&&validPhotoRef(x.id)&&typeof x.name==="string"&&!!x.name.trim()&&x.name.length<=100&&equipmentKinds.includes(x.kind)&&["maker","model","location","memo"].every(k=>typeof x[k]==="string"&&x[k].length<=(k==="memo"?1000:k==="location"?80:100))&&["chargeDate","checkDate","nextDate"].every(k=>x[k]===""||validDay(x[k]))&&(x.interval===null||Number.isInteger(x.interval)&&x.interval>=1&&x.interval<=3650)&&(x.battery===null||Number.isInteger(x.battery)&&x.battery>=0&&x.battery<=100)&&Array.isArray(x.history)&&x.history.every(validHistory)&&new Set(x.history.map(h=>h.id)).size===x.history.length&&(x.photoId===""||validPhotoRef(x.photoId))&&validStamp(x.createdAt)&&validStamp(x.updatedAt)}
 function validReview(x){return x&&validDay(x.day)&&Array.isArray(x.checked)&&x.checked.every(v=>Number.isInteger(v)&&v>=0&&v<CHECKS.length)&&new Set(x.checked).size===x.checked.length&&(x.completedAt===""||validStamp(x.completedAt)&&x.checked.length===CHECKS.length)}
-function validDB(x){return x&&[1,SCHEMA].includes(x.schemaVersion)&&typeof x.householdId==="string"&&!!x.householdId&&x.settings&&daysChoices.includes(x.settings.alertDays)&&(x.settings.reviewDay===undefined||x.settings.reviewDay===""||validMD(x.settings.reviewDay))&&Array.isArray(x.items)&&x.items.every(validItem)&&Array.isArray(x.shopping)&&x.shopping.every(validShopping)&&new Set(x.items.map(v=>v.id)).size===x.items.length&&new Set(x.shopping.map(v=>v.id)).size===x.shopping.length&&(x.schemaVersion===1&&x.devices===undefined||Array.isArray(x.devices)&&x.devices.every(validDevice)&&new Set(x.devices.map(v=>v.id)).size===x.devices.length)&&(x.schemaVersion===1&&x.reviews===undefined||Array.isArray(x.reviews)&&x.reviews.every(validReview)&&new Set(x.reviews.map(v=>v.day)).size===x.reviews.length)}
+function validDB(x){return x&&[1,SCHEMA].includes(x.schemaVersion)&&typeof x.householdId==="string"&&!!x.householdId&&x.settings&&daysChoices.includes(x.settings.alertDays)&&(x.settings.waterPlan===undefined||validWaterPlan(x.settings.waterPlan))&&(x.settings.reviewDay===undefined||x.settings.reviewDay===""||validMD(x.settings.reviewDay))&&Array.isArray(x.items)&&x.items.every(validItem)&&Array.isArray(x.shopping)&&x.shopping.every(validShopping)&&new Set(x.items.map(v=>v.id)).size===x.items.length&&new Set(x.shopping.map(v=>v.id)).size===x.shopping.length&&(x.schemaVersion===1&&x.devices===undefined||Array.isArray(x.devices)&&x.devices.every(validDevice)&&new Set(x.devices.map(v=>v.id)).size===x.devices.length)&&(x.schemaVersion===1&&x.reviews===undefined||Array.isArray(x.reviews)&&x.reviews.every(validReview)&&new Set(x.reviews.map(v=>v.day)).size===x.reviews.length)}
 function normalizeDB(x){return {...x,schemaVersion:SCHEMA,settings:{...x.settings,reviewDay:x.settings.reviewDay||""},devices:x.devices||[],reviews:x.reviews||[]}}
 
 function newDB(){return {schemaVersion:SCHEMA,householdId:uid(),settings:{alertDays:30,reviewDay:""},items:[],shopping:[],devices:[],reviews:[]}}
@@ -257,18 +339,70 @@ function rollingLotsMarkup(x){
  if(!isRolling(x)||!x.lots.length)return "";
  return '<details class="rolling-details"><summary>期限別の在庫（'+x.lots.length+' 件）</summary>'+mergeLots(x.lots).map(l=>'<div class="row between"><span>'+esc(l.expiry?dateLabel(l.expiry):"期限未設定")+'</span><strong>'+l.quantity+' '+esc(x.unit)+'</strong></div>').join("")+'</details>';
 }
+function waterHomeMarkup(){
+ const w=waterBalance(db.items,db.settings.waterPlan);
+ if(!w.plan)return '<button class="water-home" type="button" data-page="water"><span><b>水の備蓄量</b><small>家族構成・備蓄日数を設定</small></span><span class="water-open">設定 ›</span></button>';
+ const pct=Math.min(100,Math.floor(100*w.eligible/w.required));
+ return '<button class="water-home '+(w.shortfall?'water-short':'water-ok')+'" type="button" data-page="water"><span class="water-home-body"><span class="row between"><b>水の備蓄量</b><span class="badge '+(w.shortfall?'warn':'ok')+'">'+(w.shortfall?'不足 '+liters(w.shortfall)+' L':'目標量に到達')+'</span></span><span class="water-home-numbers"><strong>'+liters(w.eligible)+' L</strong><small> / 目標 '+liters(w.required)+' L</small></span><span class="water-meter" role="presentation"><i style="width:'+pct+'%"></i></span><small>'+w.people+'人 × '+w.plan.days+'日 / 期限・容量入力済みの登録分</small></span><span class="water-open">›</span></button>';
+}
+function renderWater(){
+ const w=waterBalance(db.items,db.settings.waterPlan),summary=$("water-plan-summary");
+ const excluded=w.expired+w.expiring+w.undated;
+ summary.innerHTML=w.plan?'<div class="row between"><h3>備蓄の目安</h3><span class="badge '+(w.shortfall?'warn':'ok')+'">'+(w.shortfall?'要補充':'目標量に到達')+'</span></div><p class="note">'+w.people+'人 × '+w.plan.days+'日 × 3 L</p><div class="water-detail-grid"><div><small>必要量</small><strong>'+liters(w.required)+' L</strong></div><div><small>計算対象の水</small><strong>'+liters(w.eligible)+' L</strong></div></div><div class="water-result '+(w.shortfall?'water-short':'water-ok')+'">'+(w.shortfall?'あと <strong>'+liters(w.shortfall)+' L</strong> 必要です':'登録上、目標量に達しています')+'</div><p class="note">目標期間：'+dateLabel(localDay())+' 〜 '+dateLabel(w.end)+'（末日を含む）</p>':'<h3>家族構成を設定してください</h3><p class="note" style="margin-top:6px">設定前の集計：水量・期限が入力されている期限内の水 '+liters(w.eligible)+' L</p>';
+ summary.innerHTML+='<p class="note" style="margin-top:9px">計算対象外：期限超過 '+liters(w.expired)+' L'+(w.plan?' / 期間内に期限到来 '+liters(w.expiring)+' L':'')+' / 期限未設定 '+liters(w.undated)+' L'+(w.unknown?' / 容量未設定 '+w.unknown+'品目':'')+'</p><p class="note" style="margin-top:5px">登録内容に基づく目安です。保管状態や実際に飲用できるかを保証しません。</p>';
+ const items=db.items.filter(x=>x.category==="飲料水");
+ $("water-item-list").innerHTML=items.length?items.map(x=>{
+  const i=waterItemInfo(x,localDay(),w.end),known=validWaterMl(x.waterMl);
+  const excluded=i.expired+i.expiring+i.undated;
+  return '<article class="item"><div class="row between">'+thumb(x)+'<div class="grow"><h3>'+esc(x.name)+'</h3><p class="meta">'+esc(x.location||"保管場所未設定")+' / '+x.quantity+' '+esc(x.unit)+'</p></div></div><div class="row between"><small>'+(known?liters(x.waterMl)+' L／'+esc(x.unit):'容量未設定')+'</small><strong>'+(known?liters(i.eligible)+' L':'—')+'</strong></div>'+(excluded?'<p class="note">計算対象外 '+liters(excluded)+' L（期限を確認）</p>':'')+(!known?'<p class="note">水の容量を設定すると計算に反映します。</p>':'')+'<div class="actions"><button class="secondary" data-edit="'+esc(x.id)+'">'+(known?'詳細・編集':'容量を設定')+'</button>'+(isRolling(x)?'<button class="secondary" data-replenish="'+esc(x.id)+'" '+(x.quantity>=999999?"disabled":"")+'>＋ 補充</button>':'')+(x.quantity>0?'<button class="secondary neutral" data-use="'+esc(x.id)+'">−1 減らす</button>':'')+'</div></article>';
+ }).join(""):'<div class="panel">'+empty("飲料水を登録すると容量を集計します")+'</div>';
+ $("water-plan-reset").hidden=!w.plan;
+}
+function loadWaterForm(){
+ const plan=db.settings.waterPlan;
+ $("water-adults").value=plan?plan.adults:"";
+ $("water-children").value=plan?plan.children:0;
+ $("water-days").value=String(plan?plan.days:7);
+}
+$("water-plan-form").onsubmit=e=>{
+ e.preventDefault();
+ const adults=$("water-adults").value,children=$("water-children").value,plan={adults:Number(adults),children:Number(children),days:Number($("water-days").value)};
+ if(adults===""||children===""||!validWaterPlan(plan)){toast("人数（合計1〜99人）と備蓄日数を確認してください");return}
+ if(commit({...db,settings:{...db.settings,waterPlan:plan}})){renderAll();loadWaterForm();toast("家族構成と備蓄日数を保存しました");}
+};
+$("water-plan-reset").onclick=()=>{
+ const settings={...db.settings};delete settings.waterPlan;
+ if(commit({...db,settings})){renderAll();loadWaterForm();toast("備蓄量の設定を解除しました")}
+};
+let waterUnitSnapshot="";
+function syncWaterEditor(){
+ const isWater=$("item-category").value==="飲料水";
+ $("item-water-capacity").hidden=!isWater;$("item-water-liters").disabled=!isWater;
+}
+$("item-category").onchange=syncWaterEditor;
+$("item-unit").onchange=()=>{
+ const current=$("item-unit").value.trim();
+ if(current!==waterUnitSnapshot&&$("item-water-liters").value!==""){
+  $("item-water-liters").value="";$("water-unit-feedback").hidden=false;
+ }
+ waterUnitSnapshot=current;
+};
+$("item-water-liters").oninput=()=>$("water-unit-feedback").hidden=true;
 function rollingHomeMarkup(){
  const items=db.items.filter(isRolling),low=items.filter(isLow).length;
  return '<button type="button" class="rolling-shortcut" data-filter="rolling"><span><b>ローリングストック</b><small>'+items.length+' 品目'+(low?' / '+low+' 品目 要補充':'')+'</small></span><span class="rolling-arrow">›</span></button>';
 }
-function itemCard(x,compact=false){return '<article class="item"><div class="row between">'+thumb(x)+'<div class="grow"><h3>'+esc(x.name)+'</h3><div class="meta">'+esc(x.category)+' / '+esc(x.location||"保管場所未設定")+'</div></div><div class="amount">'+x.quantity+' <small>'+esc(x.unit)+'</small></div></div><div>'+expiryBadge(x)+(isLow(x)?'<span class="badge warn">あと '+(x.minimum-x.quantity)+' '+esc(x.unit)+' 補充</span>':'')+(isRolling(x)?'<span class="badge rolling-badge">ローリングストック</span>':'')+'</div>'+(x.expiry?'<p class="meta">'+(isRolling(x)?'最短期限：':'期限：')+dateLabel(x.expiry)+'</p>':'')+(!compact?rollingLotsMarkup(x):'')+(!compact&&x.memo?'<p class="meta">'+esc(x.memo)+'</p>':'')+'<div class="actions">'+(!compact?'<button class="secondary neutral" data-use="'+esc(x.id)+'" '+(x.quantity===0?"disabled":"")+'>− 1 '+(isRolling(x)?"消費・廃棄":"使用")+'</button>':'')+(isRolling(x)?'<button class="secondary" data-replenish="'+esc(x.id)+'" '+(x.quantity>=999999?"disabled":"")+'>＋ 補充</button>':'')+'<button class="secondary" data-edit="'+esc(x.id)+'">詳細・編集</button>'+(!compact&&!isRolling(x)?'<button class="secondary neutral" data-copy="'+esc(x.id)+'">複製</button>':'')+'</div>'+(!compact&&isRolling(x)?'<button class="link rolling-copy" data-copy="'+esc(x.id)+'">複製</button>':'')+'</article>'}
+function itemCard(x,compact=false){return '<article class="item"><div class="row between">'+thumb(x)+'<div class="grow"><h3>'+esc(x.name)+'</h3><div class="meta">'+esc(x.category)+' / '+esc(x.location||"保管場所未設定")+'</div></div><div class="amount">'+x.quantity+' <small>'+esc(x.unit)+'</small></div></div><div>'+expiryBadge(x)+(isLow(x)?'<span class="badge warn">あと '+(x.minimum-x.quantity)+' '+esc(x.unit)+' 補充</span>':'')+(isRolling(x)?'<span class="badge rolling-badge">ローリングストック</span>':'')+'</div>'+(x.expiry?'<p class="meta">'+(isRolling(x)?'最短期限：':'期限：')+dateLabel(x.expiry)+'</p>':'')+(!compact?rollingLotsMarkup(x):'')+(!compact&&x.memo?'<p class="meta">'+esc(x.memo)+'</p>':'')+'<div class="actions">'+(!compact||isRolling(x)?'<button class="secondary neutral" data-use="'+esc(x.id)+'" '+(x.quantity===0?"disabled":"")+'>−1 減らす</button>':'')+(isRolling(x)?'<button class="secondary" data-replenish="'+esc(x.id)+'" '+(x.quantity>=999999?"disabled":"")+'>＋ 補充</button>':'')+'<button class="secondary" data-edit="'+esc(x.id)+'">詳細・編集</button>'+(!compact&&!isRolling(x)?'<button class="secondary neutral" data-copy="'+esc(x.id)+'">複製</button>':'')+'</div>'+(!compact&&isRolling(x)?'<button class="link rolling-copy" data-copy="'+esc(x.id)+'">複製</button>':'')+'</article>'}
 function orderedExpiry(arr){return [...arr].sort((a,b)=>(a.expiry||"9999-12-31").localeCompare(b.expiry||"9999-12-31")||a.name.localeCompare(b.name,"ja"))}
-function renderHome(){const s=summarize(db.items,localDay(),db.settings.alertDays),today=new Date().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"}),dates=orderedExpiry(db.items.filter(needed));$("page-home").innerHTML='<section class="panel intro"><div class="date">'+esc(today)+'</div><h2>家族の備蓄ストック</h2><div class="summary"><strong>'+s.total+'</strong><span>登録品目</span></div><small>期限と在庫をまとめて管理</small><button class="primary block" data-add>＋ 備蓄品を登録</button></section><div class="stats">'+[["expired","期限超過",s.expired,"alert","danger"],["soon","期限間近",s.soon,"clock","warn"],["low","要補充",s.low,"shopping",""]].map(([f,label,n,i,c])=>'<button class="stat '+c+'" data-filter="'+f+'">'+icon(i)+'<strong>'+n+'</strong><small>'+label+'</small></button>').join("")+'</div>'+rollingHomeMarkup()+maintenanceSummary()+'<div class="section-heading"><h2>期限のお知らせ</h2><button class="link" data-filter="soon">期限間近を見る ›</button></div>'+(dates.length?dates.slice(0,4).map(x=>itemCard(x,true)).join(""):'<div class="panel">'+empty(db.items.length?"期限超過・期限間近の在庫はありません":"備蓄品を登録すると、期限をここに表示します")+'</div>')+(dates.length>4?'<p class="note">ほか '+(dates.length-4)+' 件。右上の一覧から確認できます。</p>':'')+'<div class="section-heading"><h2>カテゴリ別</h2><button class="link" data-filter="all">すべて見る ›</button></div><div class="categories">'+cats.map((c,i)=>'<button class="category" data-category="'+esc(c)+'"><span class="cat-icon">'+icon(catIcons[i])+'</span><span class="grow"><b>'+esc(c)+'</b><small>'+db.items.filter(x=>x.category===c).length+' 品目</small></span><span class="arrow">'+icon("arrow")+'</span></button>').join("")+'</div><div class="section-heading"><h2>保管場所</h2></div><div class="panel">'+(db.items.length?[...new Set(db.items.map(x=>x.location||"未設定"))].sort((a,b)=>a.localeCompare(b,"ja")).map(l=>'<div class="row between" style="padding:7px 0"><b style="font-size:13px;overflow-wrap:anywhere">'+esc(l)+'</b><small>'+db.items.filter(x=>(x.location||"未設定")===l).length+' 品目</small></div><div class="bar"><i style="width:'+db.items.filter(x=>(x.location||"未設定")===l).length/s.total*100+'%"></i></div>').join(""):empty("保管場所ごとの登録数を表示します"))+'</div>';const dot=$("nav-alert");if(dot)dot.hidden=s.expired+s.soon+s.low+pendingReviews().length+dueDevices().length===0}
+function renderHome(){const s=summarize(db.items,localDay(),db.settings.alertDays),today=new Date().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"}),dates=orderedExpiry(db.items.filter(needed));$("page-home").innerHTML='<section class="panel intro"><div class="date">'+esc(today)+'</div><h2>家族の備蓄ストック</h2><div class="summary"><strong>'+s.total+'</strong><span>登録品目</span></div><small>期限と在庫をまとめて管理</small><button class="primary block" data-add>＋ 備蓄品を登録</button></section><div class="stats">'+[["expired","期限超過",s.expired,"alert","danger"],["soon","期限間近",s.soon,"clock","warn"],["low","要補充",s.low,"shopping",""]].map(([f,label,n,i,c])=>'<button class="stat '+c+'" data-filter="'+f+'">'+icon(i)+'<strong>'+n+'</strong><small>'+label+'</small></button>').join("")+'</div>'+waterHomeMarkup()+rollingHomeMarkup()+maintenanceSummary()+'<div class="section-heading"><h2>期限のお知らせ</h2><button class="link" data-filter="soon">期限間近を見る ›</button></div>'+(dates.length?dates.slice(0,4).map(x=>itemCard(x,true)).join(""):'<div class="panel">'+empty(db.items.length?"期限超過・期限間近の在庫はありません":"備蓄品を登録すると、期限をここに表示します")+'</div>')+(dates.length>4?'<p class="note">ほか '+(dates.length-4)+' 件。右上の一覧から確認できます。</p>':'')+'<div class="section-heading"><h2>カテゴリ別</h2><button class="link" data-filter="all">すべて見る ›</button></div><div class="categories">'+cats.map((c,i)=>'<button class="category" data-category="'+esc(c)+'"><span class="cat-icon">'+icon(catIcons[i])+'</span><span class="grow"><b>'+esc(c)+'</b><small>'+db.items.filter(x=>x.category===c).length+' 品目</small></span><span class="arrow">'+icon("arrow")+'</span></button>').join("")+'</div><div class="section-heading"><h2>保管場所</h2></div><div class="panel">'+(db.items.length?[...new Set(db.items.map(x=>x.location||"未設定"))].sort((a,b)=>a.localeCompare(b,"ja")).map(l=>'<div class="row between" style="padding:7px 0"><b style="font-size:13px;overflow-wrap:anywhere">'+esc(l)+'</b><small>'+db.items.filter(x=>(x.location||"未設定")===l).length+' 品目</small></div><div class="bar"><i style="width:'+db.items.filter(x=>(x.location||"未設定")===l).length/s.total*100+'%"></i></div>').join(""):empty("保管場所ごとの登録数を表示します"))+'</div>';const dot=$("nav-alert");if(dot)dot.hidden=s.expired+s.soon+s.low+pendingReviews().length+dueDevices().length===0}
 function renderFilters(){const c=$("filter-category"),l=$("filter-location"),cv=c.value,lv=l.value;const locations=[...new Set([...presetLocations,...db.items.map(x=>x.location).filter(Boolean)])];c.innerHTML=option("","全カテゴリ")+cats.map(x=>option(x)).join("");l.innerHTML=option("","全保管場所")+option("__unset","未設定")+locations.map(x=>option(x)).join("");c.value=cats.includes(cv)?cv:"";l.value=lv==="__unset"||locations.includes(lv)?lv:"";$("locations").innerHTML=locations.map(x=>option(x)).join("");$("filter-status").innerHTML=statuses.map(([v,n])=>'<button type="button" class="chip '+(v===filterStatus?"active":"")+'" data-status="'+v+'" aria-pressed="'+(v===filterStatus)+'">'+n+'</button>').join("")}
 function renderStock(){const q=$("search").value.trim().toLocaleLowerCase(),c=$("filter-category").value,l=$("filter-location").value;let rows=db.items.filter(x=>(!q||[x.name,x.category,x.location,x.memo].join(" ").toLocaleLowerCase().includes(q))&&(!c||x.category===c)&&(!l||(l==="__unset"?!x.location:x.location===l))&&(filterStatus==="all"||(filterStatus==="rolling"?isRolling(x):filterStatus==="low"?isLow(x):filterStatus==="undated"?status(x)==="undated":x.quantity>0&&status(x)===filterStatus)));const sort=$("sort-stock").value;if(sort==="name")rows.sort((a,b)=>a.name.localeCompare(b.name,"ja"));else if(sort==="newest")rows.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));else rows=orderedExpiry(rows);$("stock-count").textContent=rows.length+" / "+db.items.length+" 品目";$("stock-list").innerHTML=rows.length?rows.map(x=>itemCard(x)).join(""):empty(db.items.length?"条件に一致する備蓄品がありません":"まだ備蓄品が登録されていません")}
-function renderShopping(){const low=db.items.filter(isLow);$("shopping-auto-count").textContent=low.length+" 件";$("shopping-auto").innerHTML=low.length?low.map(x=>'<div class="item"><div class="row between"><div class="grow"><h3>'+esc(x.name)+'</h3><p class="meta">現在 '+x.quantity+' / 最低 '+x.minimum+' '+esc(x.unit)+'</p></div><b style="color:var(--red)">+'+(x.minimum-x.quantity)+' '+esc(x.unit)+'</b></div><button class="secondary block mini" '+(isRolling(x)?'data-replenish':'data-edit')+'="'+esc(x.id)+'" style="margin-top:8px">'+(isRolling(x)?'＋ 補充を記録':'補充した在庫を更新')+'</button></div>').join(""):empty("補充が必要な備蓄品はありません");$("shopping-list").innerHTML=db.shopping.length?db.shopping.map(x=>'<div class="manual-item"><input type="checkbox" aria-label="'+esc(x.name)+' 購入済み" data-check="'+esc(x.id)+'" '+(x.done?"checked":"")+'><span class="grow '+(x.done?"done":"")+'" style="overflow-wrap:anywhere">'+esc(x.name)+'</span><button class="link" data-remove-shopping="'+esc(x.id)+'" aria-label="'+esc(x.name)+' を削除">削除</button></div>').join(""):empty("買い物メモはまだありません");$("shopping-clear").hidden=!db.shopping.some(x=>x.done)}
-function renderAll(){renderHome();renderFilters();renderStock();renderShopping();renderMaintenance();$("alert-days").value=String(db.settings.alertDays);renderReviewSettings();showStorage();notificationStatus()}
+function renderShopping(){
+ const w=waterBalance(db.items,db.settings.waterPlan),water=$("shopping-water");water.hidden=!w.plan||!w.shortfall;water.innerHTML=water.hidden?"":'<button type="button" class="water-home water-short" data-page="water"><span><b>水の備蓄目標：あと '+liters(w.shortfall)+' L</b><small>品目ごとの補充数とは別の家庭全体の目安</small></span><span class="water-open">確認 ›</span></button>';
+ const low=db.items.filter(isLow);$("shopping-auto-count").textContent=low.length+" 件";$("shopping-auto").innerHTML=low.length?low.map(x=>'<div class="item"><div class="row between"><div class="grow"><h3>'+esc(x.name)+'</h3><p class="meta">現在 '+x.quantity+' / 最低 '+x.minimum+' '+esc(x.unit)+'</p></div><b style="color:var(--red)">+'+(x.minimum-x.quantity)+' '+esc(x.unit)+'</b></div><button class="secondary block mini" '+(isRolling(x)?'data-replenish':'data-edit')+'="'+esc(x.id)+'" style="margin-top:8px">'+(isRolling(x)?'＋ 補充を記録':'補充した在庫を更新')+'</button></div>').join(""):empty("最低在庫数を下回る品目はありません");$("shopping-list").innerHTML=db.shopping.length?db.shopping.map(x=>'<div class="manual-item"><input type="checkbox" aria-label="'+esc(x.name)+' 購入済み" data-check="'+esc(x.id)+'" '+(x.done?"checked":"")+'><span class="grow '+(x.done?"done":"")+'" style="overflow-wrap:anywhere">'+esc(x.name)+'</span><button class="link" data-remove-shopping="'+esc(x.id)+'" aria-label="'+esc(x.name)+' を削除">削除</button></div>').join(""):empty("買い物メモはまだありません");$("shopping-clear").hidden=!db.shopping.some(x=>x.done)}
+function renderAll(){renderHome();renderFilters();renderStock();renderShopping();renderMaintenance();renderWater();$("alert-days").value=String(db.settings.alertDays);renderReviewSettings();showStorage();notificationStatus()}
 let replenishId=null,replenishReturn="stock";
+let decreaseId=null,decreaseReturn="stock",decreaseExpected=null;
 function lotRows(){
  return Array.from($("rolling-lot-rows").querySelectorAll(".lot-row")).map(el=>{
   const input=el.querySelector(".lot-qty"),qty=input.value===""?NaN:Number(input.value);
@@ -306,7 +440,7 @@ $("item-rolling").onchange=()=>{
 $("rolling-add-lot").onclick=()=>addLotRow();
 function startReplenish(id){
  const x=db.items.find(v=>v.id===id);if(!isRolling(x)||x.quantity>=999999)return;
- replenishId=id;replenishReturn=["home","stock","shopping"].includes(activePage)?activePage:"stock";
+ replenishId=id;replenishReturn=["home","stock","shopping","water"].includes(activePage)?activePage:"stock";
  $("replenish-form").reset();$("replenish-name").textContent=x.name;
  $("replenish-current").textContent="現在 "+x.quantity+" "+x.unit+(x.minimum!==null?" / 最低 "+x.minimum+" "+x.unit:"");
  $("replenish-qty").max=String(999999-x.quantity);$("replenish-qty").value=Math.min(999999-x.quantity,isLow(x)?x.minimum-x.quantity:1);
@@ -321,30 +455,58 @@ $("replenish-form").onsubmit=e=>{
  const item={...x,...lotSummary(lots),lots,updatedAt:iso()};
  if(commit({...db,items:db.items.map(v=>v.id===x.id?item:v)})){const dest=replenishReturn;replenishId=null;renderAll();page(dest);toast("補充を記録しました");maybeNotify()}
 };
-function page(id,scroll=true){const pages=["home","stock","editor","replenish","shopping","maintenance","device-editor","device-log","settings"];if(!pages.includes(id))return;activePage=id;for(const v of pages)$("page-"+v).hidden=v!==id;document.querySelectorAll("#nav button").forEach(b=>{const group=id==="editor"?returnPage:id==="replenish"?replenishReturn:["device-editor","device-log"].includes(id)?"maintenance":id,match=b.dataset.page===group;b.classList.toggle("active",match);if(match)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(id==="home")renderHome();if(id==="stock"){renderFilters();renderStock()}if(id==="shopping")renderShopping();if(id==="maintenance")renderMaintenance();if(id==="settings"){$("alert-days").value=String(db.settings.alertDays);renderReviewSettings();notificationStatus()}document.body.dataset.bosaiPage=id;document.dispatchEvent(new Event("bosai-page-change"));if(scroll)window.scrollTo({top:0,behavior:"instant"})}
-function startEditor(id=null,copy=false){const x=id?db.items.find(v=>v.id===id):null;if(id&&!x)return;returnPage=["home","stock","shopping"].includes(activePage)?activePage:"stock";editingId=copy?null:x?.id||null;$("item-form").reset();$("item-name").value=x?.name||"";$("item-category").value=x?.category||"食品";$("item-quantity").value=x?.quantity??1;$("item-unit").value=x?.unit||"個";$("item-location").value=x?.location||"";$("item-expiry").value=copy?"":x?.expiry||"";$("item-minimum").value=copy?"":x?.minimum??"";setRollingEditor(isRolling(x),isRolling(x)?(copy?(x.quantity?[{quantity:x.quantity,expiry:""}]:[]):mergeLots(x.lots)):[]);$("item-memo").value=x?.memo||"";$("editor-title").textContent=copy?"備蓄品の複製":x?"備蓄品の編集":"備蓄品の登録";$("item-delete").hidden=!x||copy;$("copy-note").hidden=!copy;setDraft("item",x?.photoId||"");page("editor")}
+function page(id,scroll=true){const pages=["home","stock","water","editor","decrease","replenish","shopping","maintenance","device-editor","device-log","settings"];if(!pages.includes(id))return;activePage=id;for(const v of pages)$("page-"+v).hidden=v!==id;document.querySelectorAll("#nav button").forEach(b=>{const routeGroup=id==="editor"?returnPage:id==="decrease"?decreaseReturn:id==="replenish"?replenishReturn:["device-editor","device-log"].includes(id)?"maintenance":id,group=routeGroup==="water"?"home":routeGroup,match=b.dataset.page===group;b.classList.toggle("active",match);if(match)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(id==="home")renderHome();if(id==="water"){renderWater();loadWaterForm()}if(id==="stock"){renderFilters();renderStock()}if(id==="shopping")renderShopping();if(id==="maintenance")renderMaintenance();if(id==="settings"){$("alert-days").value=String(db.settings.alertDays);renderReviewSettings();notificationStatus()}document.body.dataset.bosaiPage=id;document.dispatchEvent(new Event("bosai-page-change"));if(scroll)window.scrollTo({top:0,behavior:"instant"})}
+function startEditor(id=null,copy=false){const x=id?db.items.find(v=>v.id===id):null;if(id&&!x)return;returnPage=["home","stock","shopping","water"].includes(activePage)?activePage:"stock";editingId=copy?null:x?.id||null;$("item-form").reset();$("item-name").value=x?.name||"";$("item-category").value=x?.category||"食品";$("item-quantity").value=x?.quantity??1;$("item-unit").value=x?.unit||"個";waterUnitSnapshot=$("item-unit").value.trim();$("item-water-liters").value=validWaterMl(x?.waterMl)?String(x.waterMl/1000):"";$("water-unit-feedback").hidden=true;syncWaterEditor();$("item-location").value=x?.location||"";$("item-expiry").value=copy?"":x?.expiry||"";$("item-minimum").value=copy?"":x?.minimum??"";setRollingEditor(isRolling(x),isRolling(x)?(copy?(x.quantity?[{quantity:x.quantity,expiry:""}]:[]):mergeLots(x.lots)):[]);$("item-memo").value=x?.memo||"";$("editor-title").textContent=copy?"備蓄品の複製":x?"備蓄品の編集":"備蓄品の登録";$("item-delete").hidden=!x||copy;$("copy-note").hidden=!copy;setDraft("item",x?.photoId||"");page("editor")}
 function cancelEditor(){editingId=null;setDraft("item");page(returnPage)}
 $("item-form").addEventListener("submit",async e=>{e.preventDefault();if(busy||draft.loading){toast("処理中です");return}const old=db.items.find(x=>x.id===editingId);const now=iso(),v=k=>$("item-"+k).value.trim(),item={id:old?.id||uid(),name:v("name"),category:v("category"),quantity:Number(v("quantity")),unit:v("unit"),location:v("location"),expiry:v("expiry"),minimum:v("minimum")===""?null:Number(v("minimum")),memo:v("memo"),photoId:draft.ref,createdAt:old?.createdAt||now,updatedAt:now};if($("item-rolling").value==="rolling"){
  const raw=lotRows();if(raw.some(x=>!validQty(x.quantity)||(x.expiry!==""&&!validDay(x.expiry)))){toast("期限別の数量・期限を確認してください");return}
  const lots=mergeLots(raw);Object.assign(item,{rolling:true,lots,...lotSummary(lots)});
  }else if(v("quantity")===""){toast("数量を確認してください");return}
+ if(item.category==="飲料水"){
+ const value=$("item-water-liters").value.trim(),ml=capacityFromLiters(value);
+ if(value!==""&&!validWaterMl(ml)){toast("1単位あたりの水量を0.001〜1000 Lで確認してください");return}
+ if(ml!==undefined)item.waterMl=ml;
+ }
  if(!validItem(item)){toast("品名・数値・日付を確認してください");return}busy=true;let newId="";try{const p=await preparePhoto();newId=p.newId;item.photoId=p.id;if(commit({...db,items:old?db.items.map(x=>x.id===old.id?item:x):[...db.items,item]})){editingId=null;setDraft("item");renderAll();page(returnPage==="home"?"stock":returnPage);toast(old?"備蓄品を更新しました":"備蓄品を登録しました");if(old?.photoId!==item.photoId)cleanupPhoto(old?.photoId);maybeNotify()}else cleanupPhoto(newId)}catch(err){cleanupPhoto(newId);toast("保存できませんでした："+(err.message||"写真保存エラー"))}finally{busy=false}});
 $("item-delete").onclick=()=>{const old=db.items.find(x=>x.id===editingId);if(!old||!confirm("この備蓄品を削除しますか？"))return;if(commit({...db,items:db.items.filter(x=>x.id!==editingId)})){editingId=null;setDraft("item");cleanupPhoto(old.photoId);renderAll();page(returnPage);toast("削除しました")}};
+// In-app two-step confirmation; no native confirm() is needed for consumption.
+function describeDecrease(x){
+ const first=isRolling(x)?mergeLots(x.lots)[0]:null;
+ decreaseExpected={quantity:x.quantity,expiry:first?.expiry??x.expiry,updatedAt:x.updatedAt};
+ $("decrease-name").textContent=x.name;
+ $("decrease-current").textContent=x.quantity+" "+x.unit;
+ $("decrease-after").textContent=(x.quantity-1)+" "+x.unit;
+ $("decrease-lot").textContent=isRolling(x)?"減算対象の期限："+(first?.expiry?dateLabel(first.expiry):"期限未設定"):"使用・廃棄した数量を記録します。";
+ $("decrease-expired").hidden=!(decreaseExpected.expiry&&decreaseExpected.expiry<localDay());
+ $("decrease-confirm").textContent="1 "+x.unit+" 減らす";
+}
 function useItem(id){
  const x=db.items.find(v=>v.id===id);if(!x||x.quantity<1)return;
+ decreaseId=id;decreaseReturn=["home","stock","shopping","water"].includes(activePage)?activePage:"stock";
+ describeDecrease(x);page("decrease");
+}
+function cancelDecrease(){decreaseId=null;decreaseExpected=null;page(decreaseReturn)}
+$("decrease-close").onclick=cancelDecrease;
+$("decrease-cancel").onclick=cancelDecrease;
+$("decrease-confirm").onclick=()=>{
+ const x=db.items.find(v=>v.id===decreaseId);
+ if(!x||x.quantity<1){cancelDecrease();toast("減らせる在庫がありません");return}
+ if(!decreaseExpected||x.quantity!==decreaseExpected.quantity||x.updatedAt!==decreaseExpected.updatedAt){
+  describeDecrease(x);toast("在庫が変更されました。もう一度確認してください");return;
+ }
  let updated={...x,quantity:x.quantity-1,updatedAt:iso()};
  if(isRolling(x)){
-  const rows=mergeLots(x.lots),first=rows[0];if(!first)return;
-  const date=first.expiry?dateLabel(first.expiry):"期限未設定";
-  if(!confirm(x.name+"（"+date+"）の在庫を1"+x.unit+"減らしますか？"+(first.expiry&&first.expiry<localDay()?"\n期限超過品です。廃棄等による数量の減少を記録します。":"")))return;
+  const rows=mergeLots(x.lots),first=rows[0];if(!first){toast("期限別の在庫を確認してください");return}
   const lots=mergeLots([{...first,quantity:first.quantity-1},...rows.slice(1)]);
   updated={...updated,lots,...lotSummary(lots)};
- }else if(!confirm(x.name+" を1"+x.unit+"使用済みにしますか？"))return;
- if(commit({...db,items:db.items.map(v=>v.id===id?updated:v)})){renderAll();toast("在庫を更新しました");maybeNotify()}
-}
+ }
+ if(commit({...db,items:db.items.map(v=>v.id===x.id?updated:v)})){
+  const dest=decreaseReturn;decreaseId=null;decreaseExpected=null;renderAll();page(dest);toast("在庫を1 "+x.unit+"減らしました");maybeNotify();
+ }
+};
 function clearFilters(){filterStatus="all";$("search").value="";$("filter-category").value="";$("filter-location").value=""}
 document.addEventListener("click",e=>{if(busy){e.preventDefault();e.stopImmediatePropagation()}},true);
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(busy){e.preventDefault();return}if(handleExtensionClick(b))return;if(b.dataset.copy){startEditor(b.dataset.copy,true);return}if(b.hasAttribute("data-add")){startEditor();return}if(b.hasAttribute("data-cancel")){cancelEditor();return}if(b.dataset.edit){startEditor(b.dataset.edit);return}if(b.dataset.use){useItem(b.dataset.use);return}if(b.dataset.replenish){startReplenish(b.dataset.replenish);return}if(b.hasAttribute("data-replenish-cancel")){cancelReplenish();return}if(b.dataset.filter){clearFilters();filterStatus=b.dataset.filter;page("stock");return}if(b.dataset.category){clearFilters();$("filter-category").value=b.dataset.category;page("stock");return}if(b.dataset.status){filterStatus=b.dataset.status;renderFilters();renderStock();return}if(b.dataset.page){if(["editor","replenish","device-editor","device-log"].includes(activePage)&&!confirm("保存していない入力内容を破棄しますか？"))return;editingId=null;replenishId=null;deviceEditing=null;logId=null;if(["editor","device-editor"].includes(activePage))setDraft(draft.prefix);if(b.dataset.page==="stock")clearFilters();page(b.dataset.page);return}if(b.dataset.removeShopping){if(confirm("買い物メモを削除しますか？")){if(commit({...db,shopping:db.shopping.filter(x=>x.id!==b.dataset.removeShopping)}))renderShopping()}return}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(busy){e.preventDefault();return}if(handleExtensionClick(b))return;if(b.dataset.copy){startEditor(b.dataset.copy,true);return}if(b.hasAttribute("data-water-add")){startEditor();$("item-category").value="飲料水";syncWaterEditor();return}if(b.hasAttribute("data-add")){startEditor();return}if(b.hasAttribute("data-cancel")){cancelEditor();return}if(b.dataset.edit){startEditor(b.dataset.edit);return}if(b.dataset.use){useItem(b.dataset.use);return}if(b.dataset.replenish){startReplenish(b.dataset.replenish);return}if(b.hasAttribute("data-replenish-cancel")){cancelReplenish();return}if(b.dataset.filter){clearFilters();filterStatus=b.dataset.filter;page("stock");return}if(b.dataset.category){clearFilters();$("filter-category").value=b.dataset.category;page("stock");return}if(b.dataset.status){filterStatus=b.dataset.status;renderFilters();renderStock();return}if(b.dataset.page){if(["editor","replenish","device-editor","device-log"].includes(activePage)&&!confirm("保存していない入力内容を破棄しますか？"))return;editingId=null;replenishId=null;decreaseId=null;decreaseExpected=null;deviceEditing=null;logId=null;if(["editor","device-editor"].includes(activePage))setDraft(draft.prefix);if(b.dataset.page==="stock")clearFilters();page(b.dataset.page);return}if(b.dataset.removeShopping){if(confirm("買い物メモを削除しますか？")){if(commit({...db,shopping:db.shopping.filter(x=>x.id!==b.dataset.removeShopping)}))renderShopping()}return}});
 $("search").oninput=renderStock;for(const id of ["filter-category","filter-location","sort-stock"])$(id).onchange=renderStock;
 $("shopping-form").onsubmit=e=>{e.preventDefault();const name=$("shopping-name").value.trim();if(!name)return;const now=iso();if(commit({...db,shopping:[...db.shopping,{id:uid(),name,done:false,createdAt:now,updatedAt:now}]})){ $("shopping-name").value="";renderShopping();toast("買い物リストに追加しました")}};
 $("shopping-list").addEventListener("change",e=>{const id=e.target.dataset.check;if(!id)return;if(!commit({...db,shopping:db.shopping.map(x=>x.id===id?{...x,done:e.target.checked,updatedAt:iso()}:x)}))renderShopping();else renderShopping()});
@@ -361,7 +523,7 @@ let photoDBPromise=null, busy=false, draft={ref:"",data:"",generation:0,prefix:"
 function openPhotos(){
  if(!globalThis.indexedDB)return Promise.reject(Error("写真保存に未対応"));
  if(!photoDBPromise)photoDBPromise=new Promise((resolve,reject)=>{
-  const r=indexedDB.open(TEST?"bosai-stock-test-v123-photos":"bosai-stock-photos",1);
+  const r=indexedDB.open(TEST?"bosai-stock-test-v124-photos":"bosai-stock-photos",1);
   r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains("photos"))r.result.createObjectStore("photos")};
   r.onsuccess=()=>resolve(r.result);r.onerror=()=>{photoDBPromise=null;reject(r.error)};
   r.onblocked=()=>{photoDBPromise=null;reject(Error("写真データベースが使用中です"))};
@@ -533,7 +695,7 @@ renderAll();page("home",false);hydratePhotos();
 <script>
 (()=>{
 'use strict';
-// U LAB alert-priority module / BOSAI STOCK V1.2.3
+// U LAB alert-priority module / BOSAI STOCK V1.2.4
 const prefNames=['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
 const regionGroups=[['北海道'],prefNames.slice(1,7),prefNames.slice(7,14),prefNames.slice(14,23),prefNames.slice(23,30),prefNames.slice(30,35),prefNames.slice(35,39),prefNames.slice(39,47)];
 const kumamotoCities={
@@ -541,7 +703,7 @@ const kumamotoCities={
  '43202':'八代市','43203':'人吉市','43204':'荒尾市','43205':'水俣市','43206':'玉名市','43208':'山鹿市','43210':'菊池市','43211':'宇土市','43212':'上天草市','43213':'宇城市','43214':'阿蘇市','43215':'天草市','43216':'合志市',
  '43348':'美里町','43364':'玉東町','43367':'南関町','43368':'長洲町','43369':'和水町','43403':'大津町','43404':'菊陽町','43423':'南小国町','43424':'小国町','43425':'産山村','43428':'高森町','43432':'西原村','43433':'南阿蘇村','43441':'御船町','43442':'嘉島町','43443':'益城町','43444':'甲佐町','43447':'山都町','43468':'氷川町','43482':'芦北町','43484':'津奈木町','43501':'錦町','43505':'多良木町','43506':'湯前町','43507':'水上村','43510':'相良村','43511':'五木村','43512':'山江村','43513':'球磨村','43514':'あさぎり町','43531':'苓北町'
 };
-const locKey='bosai-stock-test-location-v123';
+const locKey='bosai-stock-test-location-v124';
 const locEl=id=>document.getElementById(id);
 const locationTTL={gps:30*60000,manual:120*60000};
 const scaleText={10:'1',20:'2',30:'3',40:'4',45:'5弱',46:'5弱以上（推定・未取得）',50:'5強',55:'6弱',60:'6強',70:'7'};
