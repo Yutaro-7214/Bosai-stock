@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fff8f6">
 <meta name="description" content="家族の備蓄品と期限を管理する防災ストックアプリ">
 <title>BOSAI STOCK</title>
-<!-- TEST: 本番マニフェストは使用しない -->
+<!-- TEST: no production manifest -->
 <link rel="apple-touch-icon" href="./icon-192-1.png">
 <link rel="icon" type="image/png" href="./icon-192-1.png">
 <style>
@@ -55,11 +55,22 @@
 .nav button[data-disaster="Warning"]{background:#fde7e6;color:#a51e2c}
 .nav button[data-disaster="MajorWarning"],.nav button[data-disaster="Unknown"]{background:#f3e8fa;color:#6d248f}
 
+
+.rolling-shortcut{width:100%;display:flex;text-align:left;align-items:center;justify-content:space-between;border:1px solid #c6ded2;background:#f3faf6;border-radius:14px;margin:12px 0 14px;padding:13px 14px;color:#215f45;min-height:58px}
+.rolling-shortcut b,.rolling-shortcut small{display:block}.rolling-shortcut small{margin-top:3px;color:#476b5b}.rolling-arrow{font-size:24px}
+.badge.rolling-badge{background:#e8f6ec;color:#236449}.rolling-details{margin:8px 0 0;border:1px solid #e1e9e3;border-radius:9px;padding:8px 10px;background:#f8fbf8}
+.rolling-details summary{color:#215f45;font-size:13px}.rolling-details .row{font-size:12px;border-top:1px solid #e5ece8;padding-top:7px;margin-top:7px}
+.rolling-editor{background:#f3faf6;border:1px solid #c6ded2;border-radius:12px;padding:12px;margin-top:14px}.rolling-editor .note{margin:5px 0 8px}
+.lot-row{display:grid;grid-template-columns: minmax(58px,0.8fr) minmax(120px,1.6fr) 42px;gap:6px;align-items:end;margin:9px 0}
+.lot-row input{font-size:15px;padding:8px;min-height:43px}.lot-row button{margin:0!important;min-height:43px;padding:0}
+.lot-label{display:block;font-size:11px;font-weight:700;color:#4c6458;margin-bottom:4px}.rolling-editor #rolling-add-lot{margin-top:8px}
+.rolling-copy{display:block;margin-left:auto;padding:5px 2px 0}.item .actions button{min-height:44px}
+@media(max-width:350px){.lot-row{grid-template-columns:minmax(50px,0.7fr) minmax(115px,1.5fr) 36px;gap:4px}.lot-row input{padding:6px;font-size:13px}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header class="top"><div class="brand-logo" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M7 13a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v19H7z" stroke="white" stroke-width="2.7" stroke-linejoin="round"/><path d="M14 10V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3M8 18h24" stroke="white" stroke-width="2.7" stroke-linecap="round"/><path d="M20 21v8m-4-4h8" stroke="white" stroke-width="3.2" stroke-linecap="round"/></svg></div><div class="brand"><h1>BOSAI STOCK</h1><p>防災備蓄管理 / V1.2.2 β TEST</p></div><button id="top-settings" class="icon-btn" aria-label="設定" data-page="settings"></button></header>
+<header class="top"><div class="brand-logo" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M7 13a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v19H7z" stroke="white" stroke-width="2.7" stroke-linejoin="round"/><path d="M14 10V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3M8 18h24" stroke="white" stroke-width="2.7" stroke-linecap="round"/><path d="M20 21v8m-4-4h8" stroke="white" stroke-width="3.2" stroke-linecap="round"/></svg></div><div class="brand"><h1>BOSAI STOCK</h1><p>防災備蓄管理 / V1.2.3 β TEST</p></div><button id="top-settings" class="icon-btn" aria-label="設定" data-page="settings"></button></header>
 <p class="test-notice">TEST版：本番データとは別保存です。端末通知・新規オフライン設定は停止しています。</p>
 <aside id="disaster-panel" aria-label="地震・津波情報" data-collapsed="false">
 <strong>地震・津波情報 / 公式情報を確認</strong>
@@ -103,13 +114,30 @@
 <div class="panel"><div class="form-title"><h2 id="editor-title">備蓄品の登録</h2><button type="button" class="link" data-cancel>閉じる</button></div><form id="item-form"><p class="copy-note" id="copy-note" hidden>複製した品目として新規登録します。期限・最低在庫数は確認して入力してください。</p><div class="photo-box"><h3>写真（任意）</h3><div class="photo-preview" id="item-photo-preview"><span>写真未登録</span></div><div class="row"><button type="button" class="secondary mini" id="item-photo-camera-button">撮影</button><button type="button" class="secondary mini" id="item-photo-gallery-button">画像を選択</button><button type="button" class="secondary neutral mini" id="item-photo-remove" hidden>削除</button></div><input id="item-photo-camera" type="file" accept="image/*" capture="environment" hidden><input id="item-photo-gallery" type="file" accept="image/*" hidden><p id="item-photo-status" class="note"></p></div>
 <label for="item-name">品名 <span class="required">必須</span></label><input id="item-name" required maxlength="100" placeholder="例：保存水 2L">
 <label for="item-category">カテゴリ</label><select id="item-category"></select>
-<div class="grid2"><div><label for="item-quantity">現在の数量</label><input id="item-quantity" type="number" min="0" max="999999" step="1" required value="1" inputmode="numeric"></div><div><label for="item-unit">単位</label><input id="item-unit" list="units" maxlength="20" required value="個"><datalist id="units"><option>個</option><option>本</option><option>袋</option><option>箱</option><option>缶</option><option>枚</option><option>セット</option><option>パック</option></datalist></div></div>
+<label for="item-rolling">管理方法</label><select id="item-rolling"><option value="normal">通常備蓄</option><option value="rolling">ローリングストック</option></select>
+<p class="note" id="rolling-mode-note" style="margin-top:5px">日常的に使いながら買い足す備蓄品に設定できます。</p>
+<div class="grid2"><div id="item-quantity-wrap"><label for="item-quantity">現在の数量</label><input id="item-quantity" type="number" min="0" max="999999" step="1" required value="1" inputmode="numeric"></div><div><label for="item-unit">単位</label><input id="item-unit" list="units" maxlength="20" required value="個"><datalist id="units"><option>個</option><option>本</option><option>袋</option><option>箱</option><option>缶</option><option>枚</option><option>セット</option><option>パック</option></datalist></div></div>
 <label for="item-location">保管場所</label><input id="item-location" list="locations" maxlength="80" placeholder="例：2階・収納棚"><datalist id="locations"></datalist>
-<label for="item-expiry">賞味期限・使用期限（任意）</label><input id="item-expiry" type="date" min="1900-01-01" max="9999-12-31"><p class="note" style="margin-top:5px">期限がない用品は空欄のままで登録できます。</p>
+<div id="item-expiry-wrap"><label for="item-expiry">賞味期限・使用期限（任意）</label><input id="item-expiry" type="date" min="1900-01-01" max="9999-12-31"><p class="note" style="margin-top:5px">期限がない用品は空欄のままで登録できます。</p></div>
+<div id="rolling-lots-editor" class="rolling-editor" hidden>
+ <div class="row between"><h3>期限別の在庫</h3><span id="rolling-total" class="badge ok">合計 0</span></div>
+ <p class="note">賞味期限・使用期限ごとに数量を登録。期限不明・期限なしは空欄で設定できます。</p>
+ <div id="rolling-lot-rows"></div>
+ <button id="rolling-add-lot" type="button" class="secondary block mini">＋ 期限別の在庫を追加</button>
+</div>
 <label for="item-minimum">最低在庫数（任意）</label><input id="item-minimum" type="number" min="0" max="999999" step="1" inputmode="numeric" placeholder="例：6"><p class="note" style="margin-top:5px">現在の数量が最低在庫数を下回ると買い物リストに表示されます。</p>
 <label for="item-memo">メモ</label><textarea id="item-memo" maxlength="1000" placeholder="購入先、内容量、使用場所など"></textarea>
 <button class="primary block" type="submit">保存する</button><button type="button" class="secondary neutral block" data-cancel>キャンセル</button><button id="item-delete" type="button" class="danger-btn block" hidden>この備蓄品を削除</button></form></div>
 </section>
+<section id="page-replenish" hidden>
+<div class="panel"><div class="form-title"><h2>ローリングストックを補充</h2><button type="button" class="link" data-replenish-cancel>閉じる</button></div>
+<p id="replenish-name" style="font-weight:750;margin-top:12px;overflow-wrap:anywhere"></p><p class="meta note" id="replenish-current"></p>
+<form id="replenish-form">
+<label for="replenish-qty">買い足した数量</label><div class="row"><input type="number" id="replenish-qty" min="1" max="999999" required step="1" inputmode="numeric" value="1"><b id="replenish-unit"></b></div>
+<label for="replenish-expiry">買い足した分の期限（任意）</label><input id="replenish-expiry" type="date" min="1900-01-01" max="9999-12-31">
+<p class="note" style="margin-top:6px">同じ期限は合算し、別の期限は分けて管理します。既存の期限は上書きしません。</p>
+<button type="submit" class="primary block">補充を記録</button><button type="button" class="secondary neutral block" data-replenish-cancel>キャンセル</button>
+</form></div></section>
 <section id="page-shopping" hidden>
 <div class="toolbar"><h2>買い物リスト</h2></div>
 <div class="panel"><div class="row between"><h3>補充が必要な備蓄品</h3><span id="shopping-auto-count" class="badge warn"></span></div><p class="note" style="margin:6px 0 14px">最低在庫数を下回るものを自動表示します。</p><div id="shopping-auto"></div></div>
@@ -151,12 +179,12 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const TEST=true, KEY=TEST?"bosai-stock-test-v122":"bosai-stock-v100", SCHEMA=2, MAX_IMAGE=240000, MAX_BACKUP=60*1024*1024;
+const TEST=true, KEY=TEST?"bosai-stock-test-v123":"bosai-stock-v100", SCHEMA=2, MAX_IMAGE=240000, MAX_BACKUP=60*1024*1024;
 const CHECKS=["飲料水・食品の期限と在庫","ポータブル電源の充電状況","ジャンプスターターの充電状況","照明・防災ラジオの動作確認","衛生用品・救急用品の在庫","避難経路・家族の連絡方法"];
 const equipmentKinds=["ポータブル電源","ジャンプスターター","懐中電灯","防災ラジオ","モバイルバッテリー","その他"];
 const cats=["飲料水","食品","衛生用品","照明・電源","救急用品","その他"];
 const presetLocations=["1階","2階","玄関","寝室","キッチン","車内","その他"];
-const daysChoices=[7,14,30,60,90],statuses=[["all","すべて"],["soon","期限間近"],["expired","期限超過"],["low","要補充"],["undated","期限未設定"]];
+const daysChoices=[7,14,30,60,90],statuses=[["all","すべて"],["soon","期限間近"],["expired","期限超過"],["low","要補充"],["undated","期限未設定"],["rolling","ローリングストック"]];
 const paths={
  home:'<path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/>',
  stock:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 11h18M8 7V4h8v3M10 15h4"/>',
@@ -186,7 +214,22 @@ function expiration(item,today=localDay(),alertDays=30){const n=diffDays(item.ex
 function isLow(item){return item.minimum!==null&&item.quantity<item.minimum}
 function validQty(n){return Number.isSafeInteger(n)&&n>=0&&n<=999999}
 function validStamp(s){return typeof s==="string"&&Number.isFinite(Date.parse(s))}
-function validItem(x){return x&&typeof x.id==="string"&&x.id.length>0&&typeof x.name==="string"&&x.name.trim().length>0&&x.name.length<=100&&cats.includes(x.category)&&validQty(x.quantity)&&typeof x.unit==="string"&&!!x.unit.trim()&&x.unit.length<=20&&typeof x.location==="string"&&x.location.length<=80&&(x.expiry===""||validDay(x.expiry))&&(x.minimum===null||validQty(x.minimum))&&typeof x.memo==="string"&&x.memo.length<=1000&&validStamp(x.createdAt)&&validStamp(x.updatedAt)&&(x.photoId===undefined||x.photoId===""||validPhotoRef(x.photoId))}
+// V1.2.3: 期限別数量を用意し、品目全体の数量と最短期限を一致させる。
+function isRolling(x){return x?.rolling===true}
+function mergeLots(rows){
+ const map=new Map();
+ for(const row of rows){if(row.quantity>0)map.set(row.expiry,(map.get(row.expiry)||0)+row.quantity);}
+ return [...map].map(([expiry,quantity])=>({expiry,quantity})).sort((a,b)=>(a.expiry||"9999-12-32").localeCompare(b.expiry||"9999-12-32"));
+}
+function lotSummary(rows){return {quantity:rows.reduce((sum,x)=>sum+x.quantity,0),expiry:rows.find(x=>x.quantity>0&&x.expiry)?.expiry||""}}
+function validRolling(x){
+ if(x.rolling!==undefined&&typeof x.rolling!=="boolean")return false;
+ if(!isRolling(x))return x.lots===undefined;
+ if(!Array.isArray(x.lots)||x.lots.length>200||!x.lots.every(y=>y&&validQty(y.quantity)&&y.quantity>0&&(y.expiry===""||validDay(y.expiry))))return false;
+ const canonical=mergeLots(x.lots),sum=lotSummary(canonical);
+ return canonical.length===x.lots.length&&sum.quantity===x.quantity&&sum.expiry===x.expiry&&validQty(sum.quantity);
+}
+function validItem(x){return x&&typeof x.id==="string"&&x.id.length>0&&typeof x.name==="string"&&x.name.trim().length>0&&x.name.length<=100&&cats.includes(x.category)&&validQty(x.quantity)&&typeof x.unit==="string"&&!!x.unit.trim()&&x.unit.length<=20&&typeof x.location==="string"&&x.location.length<=80&&(x.expiry===""||validDay(x.expiry))&&(x.minimum===null||validQty(x.minimum))&&typeof x.memo==="string"&&x.memo.length<=1000&&validStamp(x.createdAt)&&validStamp(x.updatedAt)&&(x.photoId===undefined||x.photoId===""||validPhotoRef(x.photoId))&&validRolling(x)}
 function validShopping(x){return x&&typeof x.id==="string"&&x.id.length>0&&typeof x.name==="string"&&!!x.name.trim()&&x.name.length<=100&&typeof x.done==="boolean"&&validStamp(x.createdAt)&&validStamp(x.updatedAt)}
 function validPhotoRef(s){return typeof s==="string"&&/^[A-Za-z0-9-]{1,100}$/.test(s)}
 function validImage(s){return typeof s==="string"&&s.length<=MAX_IMAGE&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)}
@@ -210,22 +253,98 @@ const status=x=>expiration(x,localDay(),db.settings.alertDays);
 const needed=x=>x.quantity>0&&["soon","expired"].includes(status(x));
 function expiryBadge(x){const n=diffDays(x.expiry),type=status(x);if(type==="undated")return '<span class="badge neutral">期限未設定</span>';if(type==="expired")return '<span class="badge danger">期限 '+Math.abs(n)+'日超過</span>';if(type==="soon")return '<span class="badge warn">'+(n===0?"期限当日":"期限まで "+n+"日")+'</span>';return '<span class="badge ok">期限まで '+n+'日</span>'}
 function empty(text){return '<div class="empty">'+icon("stock")+esc(text)+'</div>'}
-function itemCard(x,compact=false){return '<article class="item"><div class="row between">'+thumb(x)+'<div class="grow"><h3>'+esc(x.name)+'</h3><div class="meta">'+esc(x.category)+' / '+esc(x.location||"保管場所未設定")+'</div></div><div class="amount">'+x.quantity+' <small>'+esc(x.unit)+'</small></div></div><div>'+expiryBadge(x)+(isLow(x)?'<span class="badge warn">あと '+(x.minimum-x.quantity)+' '+esc(x.unit)+' 補充</span>':'')+'</div>'+(x.expiry?'<p class="meta">期限：'+dateLabel(x.expiry)+'</p>':'')+(!compact&&x.memo?'<p class="meta">'+esc(x.memo)+'</p>':'')+'<div class="actions">'+(!compact?'<button class="secondary neutral" data-use="'+esc(x.id)+'" '+(x.quantity===0?"disabled":"")+'>− 1 使用</button>':'')+'<button class="secondary" data-edit="'+esc(x.id)+'">詳細・編集</button>'+(!compact?'<button class="secondary neutral" data-copy="'+esc(x.id)+'">複製</button>':'')+'</div></article>'}
+function rollingLotsMarkup(x){
+ if(!isRolling(x)||!x.lots.length)return "";
+ return '<details class="rolling-details"><summary>期限別の在庫（'+x.lots.length+' 件）</summary>'+mergeLots(x.lots).map(l=>'<div class="row between"><span>'+esc(l.expiry?dateLabel(l.expiry):"期限未設定")+'</span><strong>'+l.quantity+' '+esc(x.unit)+'</strong></div>').join("")+'</details>';
+}
+function rollingHomeMarkup(){
+ const items=db.items.filter(isRolling),low=items.filter(isLow).length;
+ return '<button type="button" class="rolling-shortcut" data-filter="rolling"><span><b>ローリングストック</b><small>'+items.length+' 品目'+(low?' / '+low+' 品目 要補充':'')+'</small></span><span class="rolling-arrow">›</span></button>';
+}
+function itemCard(x,compact=false){return '<article class="item"><div class="row between">'+thumb(x)+'<div class="grow"><h3>'+esc(x.name)+'</h3><div class="meta">'+esc(x.category)+' / '+esc(x.location||"保管場所未設定")+'</div></div><div class="amount">'+x.quantity+' <small>'+esc(x.unit)+'</small></div></div><div>'+expiryBadge(x)+(isLow(x)?'<span class="badge warn">あと '+(x.minimum-x.quantity)+' '+esc(x.unit)+' 補充</span>':'')+(isRolling(x)?'<span class="badge rolling-badge">ローリングストック</span>':'')+'</div>'+(x.expiry?'<p class="meta">'+(isRolling(x)?'最短期限：':'期限：')+dateLabel(x.expiry)+'</p>':'')+(!compact?rollingLotsMarkup(x):'')+(!compact&&x.memo?'<p class="meta">'+esc(x.memo)+'</p>':'')+'<div class="actions">'+(!compact?'<button class="secondary neutral" data-use="'+esc(x.id)+'" '+(x.quantity===0?"disabled":"")+'>− 1 '+(isRolling(x)?"消費・廃棄":"使用")+'</button>':'')+(isRolling(x)?'<button class="secondary" data-replenish="'+esc(x.id)+'" '+(x.quantity>=999999?"disabled":"")+'>＋ 補充</button>':'')+'<button class="secondary" data-edit="'+esc(x.id)+'">詳細・編集</button>'+(!compact&&!isRolling(x)?'<button class="secondary neutral" data-copy="'+esc(x.id)+'">複製</button>':'')+'</div>'+(!compact&&isRolling(x)?'<button class="link rolling-copy" data-copy="'+esc(x.id)+'">複製</button>':'')+'</article>'}
 function orderedExpiry(arr){return [...arr].sort((a,b)=>(a.expiry||"9999-12-31").localeCompare(b.expiry||"9999-12-31")||a.name.localeCompare(b.name,"ja"))}
-function renderHome(){const s=summarize(db.items,localDay(),db.settings.alertDays),today=new Date().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"}),dates=orderedExpiry(db.items.filter(needed));$("page-home").innerHTML='<section class="panel intro"><div class="date">'+esc(today)+'</div><h2>家族の備蓄ストック</h2><div class="summary"><strong>'+s.total+'</strong><span>登録品目</span></div><small>期限と在庫をまとめて管理</small><button class="primary block" data-add>＋ 備蓄品を登録</button></section><div class="stats">'+[["expired","期限超過",s.expired,"alert","danger"],["soon","期限間近",s.soon,"clock","warn"],["low","要補充",s.low,"shopping",""]].map(([f,label,n,i,c])=>'<button class="stat '+c+'" data-filter="'+f+'">'+icon(i)+'<strong>'+n+'</strong><small>'+label+'</small></button>').join("")+'</div>'+maintenanceSummary()+'<div class="section-heading"><h2>期限のお知らせ</h2><button class="link" data-filter="soon">期限間近を見る ›</button></div>'+(dates.length?dates.slice(0,4).map(x=>itemCard(x,true)).join(""):'<div class="panel">'+empty(db.items.length?"期限超過・期限間近の在庫はありません":"備蓄品を登録すると、期限をここに表示します")+'</div>')+(dates.length>4?'<p class="note">ほか '+(dates.length-4)+' 件。右上の一覧から確認できます。</p>':'')+'<div class="section-heading"><h2>カテゴリ別</h2><button class="link" data-filter="all">すべて見る ›</button></div><div class="categories">'+cats.map((c,i)=>'<button class="category" data-category="'+esc(c)+'"><span class="cat-icon">'+icon(catIcons[i])+'</span><span class="grow"><b>'+esc(c)+'</b><small>'+db.items.filter(x=>x.category===c).length+' 品目</small></span><span class="arrow">'+icon("arrow")+'</span></button>').join("")+'</div><div class="section-heading"><h2>保管場所</h2></div><div class="panel">'+(db.items.length?[...new Set(db.items.map(x=>x.location||"未設定"))].sort((a,b)=>a.localeCompare(b,"ja")).map(l=>'<div class="row between" style="padding:7px 0"><b style="font-size:13px;overflow-wrap:anywhere">'+esc(l)+'</b><small>'+db.items.filter(x=>(x.location||"未設定")===l).length+' 品目</small></div><div class="bar"><i style="width:'+db.items.filter(x=>(x.location||"未設定")===l).length/s.total*100+'%"></i></div>').join(""):empty("保管場所ごとの登録数を表示します"))+'</div>';const dot=$("nav-alert");if(dot)dot.hidden=s.expired+s.soon+s.low+pendingReviews().length+dueDevices().length===0}
+function renderHome(){const s=summarize(db.items,localDay(),db.settings.alertDays),today=new Date().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"}),dates=orderedExpiry(db.items.filter(needed));$("page-home").innerHTML='<section class="panel intro"><div class="date">'+esc(today)+'</div><h2>家族の備蓄ストック</h2><div class="summary"><strong>'+s.total+'</strong><span>登録品目</span></div><small>期限と在庫をまとめて管理</small><button class="primary block" data-add>＋ 備蓄品を登録</button></section><div class="stats">'+[["expired","期限超過",s.expired,"alert","danger"],["soon","期限間近",s.soon,"clock","warn"],["low","要補充",s.low,"shopping",""]].map(([f,label,n,i,c])=>'<button class="stat '+c+'" data-filter="'+f+'">'+icon(i)+'<strong>'+n+'</strong><small>'+label+'</small></button>').join("")+'</div>'+rollingHomeMarkup()+maintenanceSummary()+'<div class="section-heading"><h2>期限のお知らせ</h2><button class="link" data-filter="soon">期限間近を見る ›</button></div>'+(dates.length?dates.slice(0,4).map(x=>itemCard(x,true)).join(""):'<div class="panel">'+empty(db.items.length?"期限超過・期限間近の在庫はありません":"備蓄品を登録すると、期限をここに表示します")+'</div>')+(dates.length>4?'<p class="note">ほか '+(dates.length-4)+' 件。右上の一覧から確認できます。</p>':'')+'<div class="section-heading"><h2>カテゴリ別</h2><button class="link" data-filter="all">すべて見る ›</button></div><div class="categories">'+cats.map((c,i)=>'<button class="category" data-category="'+esc(c)+'"><span class="cat-icon">'+icon(catIcons[i])+'</span><span class="grow"><b>'+esc(c)+'</b><small>'+db.items.filter(x=>x.category===c).length+' 品目</small></span><span class="arrow">'+icon("arrow")+'</span></button>').join("")+'</div><div class="section-heading"><h2>保管場所</h2></div><div class="panel">'+(db.items.length?[...new Set(db.items.map(x=>x.location||"未設定"))].sort((a,b)=>a.localeCompare(b,"ja")).map(l=>'<div class="row between" style="padding:7px 0"><b style="font-size:13px;overflow-wrap:anywhere">'+esc(l)+'</b><small>'+db.items.filter(x=>(x.location||"未設定")===l).length+' 品目</small></div><div class="bar"><i style="width:'+db.items.filter(x=>(x.location||"未設定")===l).length/s.total*100+'%"></i></div>').join(""):empty("保管場所ごとの登録数を表示します"))+'</div>';const dot=$("nav-alert");if(dot)dot.hidden=s.expired+s.soon+s.low+pendingReviews().length+dueDevices().length===0}
 function renderFilters(){const c=$("filter-category"),l=$("filter-location"),cv=c.value,lv=l.value;const locations=[...new Set([...presetLocations,...db.items.map(x=>x.location).filter(Boolean)])];c.innerHTML=option("","全カテゴリ")+cats.map(x=>option(x)).join("");l.innerHTML=option("","全保管場所")+option("__unset","未設定")+locations.map(x=>option(x)).join("");c.value=cats.includes(cv)?cv:"";l.value=lv==="__unset"||locations.includes(lv)?lv:"";$("locations").innerHTML=locations.map(x=>option(x)).join("");$("filter-status").innerHTML=statuses.map(([v,n])=>'<button type="button" class="chip '+(v===filterStatus?"active":"")+'" data-status="'+v+'" aria-pressed="'+(v===filterStatus)+'">'+n+'</button>').join("")}
-function renderStock(){const q=$("search").value.trim().toLocaleLowerCase(),c=$("filter-category").value,l=$("filter-location").value;let rows=db.items.filter(x=>(!q||[x.name,x.category,x.location,x.memo].join(" ").toLocaleLowerCase().includes(q))&&(!c||x.category===c)&&(!l||(l==="__unset"?!x.location:x.location===l))&&(filterStatus==="all"||(filterStatus==="low"?isLow(x):filterStatus==="undated"?status(x)==="undated":x.quantity>0&&status(x)===filterStatus)));const sort=$("sort-stock").value;if(sort==="name")rows.sort((a,b)=>a.name.localeCompare(b.name,"ja"));else if(sort==="newest")rows.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));else rows=orderedExpiry(rows);$("stock-count").textContent=rows.length+" / "+db.items.length+" 品目";$("stock-list").innerHTML=rows.length?rows.map(x=>itemCard(x)).join(""):empty(db.items.length?"条件に一致する備蓄品がありません":"まだ備蓄品が登録されていません")}
-function renderShopping(){const low=db.items.filter(isLow);$("shopping-auto-count").textContent=low.length+" 件";$("shopping-auto").innerHTML=low.length?low.map(x=>'<div class="item"><div class="row between"><div class="grow"><h3>'+esc(x.name)+'</h3><p class="meta">現在 '+x.quantity+' / 最低 '+x.minimum+' '+esc(x.unit)+'</p></div><b style="color:var(--red)">+'+(x.minimum-x.quantity)+' '+esc(x.unit)+'</b></div><button class="secondary block mini" data-edit="'+esc(x.id)+'" style="margin-top:8px">補充した在庫を更新</button></div>').join(""):empty("補充が必要な備蓄品はありません");$("shopping-list").innerHTML=db.shopping.length?db.shopping.map(x=>'<div class="manual-item"><input type="checkbox" aria-label="'+esc(x.name)+' 購入済み" data-check="'+esc(x.id)+'" '+(x.done?"checked":"")+'><span class="grow '+(x.done?"done":"")+'" style="overflow-wrap:anywhere">'+esc(x.name)+'</span><button class="link" data-remove-shopping="'+esc(x.id)+'" aria-label="'+esc(x.name)+' を削除">削除</button></div>').join(""):empty("買い物メモはまだありません");$("shopping-clear").hidden=!db.shopping.some(x=>x.done)}
+function renderStock(){const q=$("search").value.trim().toLocaleLowerCase(),c=$("filter-category").value,l=$("filter-location").value;let rows=db.items.filter(x=>(!q||[x.name,x.category,x.location,x.memo].join(" ").toLocaleLowerCase().includes(q))&&(!c||x.category===c)&&(!l||(l==="__unset"?!x.location:x.location===l))&&(filterStatus==="all"||(filterStatus==="rolling"?isRolling(x):filterStatus==="low"?isLow(x):filterStatus==="undated"?status(x)==="undated":x.quantity>0&&status(x)===filterStatus)));const sort=$("sort-stock").value;if(sort==="name")rows.sort((a,b)=>a.name.localeCompare(b.name,"ja"));else if(sort==="newest")rows.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));else rows=orderedExpiry(rows);$("stock-count").textContent=rows.length+" / "+db.items.length+" 品目";$("stock-list").innerHTML=rows.length?rows.map(x=>itemCard(x)).join(""):empty(db.items.length?"条件に一致する備蓄品がありません":"まだ備蓄品が登録されていません")}
+function renderShopping(){const low=db.items.filter(isLow);$("shopping-auto-count").textContent=low.length+" 件";$("shopping-auto").innerHTML=low.length?low.map(x=>'<div class="item"><div class="row between"><div class="grow"><h3>'+esc(x.name)+'</h3><p class="meta">現在 '+x.quantity+' / 最低 '+x.minimum+' '+esc(x.unit)+'</p></div><b style="color:var(--red)">+'+(x.minimum-x.quantity)+' '+esc(x.unit)+'</b></div><button class="secondary block mini" '+(isRolling(x)?'data-replenish':'data-edit')+'="'+esc(x.id)+'" style="margin-top:8px">'+(isRolling(x)?'＋ 補充を記録':'補充した在庫を更新')+'</button></div>').join(""):empty("補充が必要な備蓄品はありません");$("shopping-list").innerHTML=db.shopping.length?db.shopping.map(x=>'<div class="manual-item"><input type="checkbox" aria-label="'+esc(x.name)+' 購入済み" data-check="'+esc(x.id)+'" '+(x.done?"checked":"")+'><span class="grow '+(x.done?"done":"")+'" style="overflow-wrap:anywhere">'+esc(x.name)+'</span><button class="link" data-remove-shopping="'+esc(x.id)+'" aria-label="'+esc(x.name)+' を削除">削除</button></div>').join(""):empty("買い物メモはまだありません");$("shopping-clear").hidden=!db.shopping.some(x=>x.done)}
 function renderAll(){renderHome();renderFilters();renderStock();renderShopping();renderMaintenance();$("alert-days").value=String(db.settings.alertDays);renderReviewSettings();showStorage();notificationStatus()}
-function page(id,scroll=true){const pages=["home","stock","editor","shopping","maintenance","device-editor","device-log","settings"];if(!pages.includes(id))return;activePage=id;for(const v of pages)$("page-"+v).hidden=v!==id;document.querySelectorAll("#nav button").forEach(b=>{const group=id==="editor"?returnPage:["device-editor","device-log"].includes(id)?"maintenance":id,match=b.dataset.page===group;b.classList.toggle("active",match);if(match)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(id==="home")renderHome();if(id==="stock"){renderFilters();renderStock()}if(id==="shopping")renderShopping();if(id==="maintenance")renderMaintenance();if(id==="settings"){$("alert-days").value=String(db.settings.alertDays);renderReviewSettings();notificationStatus()}document.body.dataset.bosaiPage=id;document.dispatchEvent(new Event("bosai-page-change"));if(scroll)window.scrollTo({top:0,behavior:"instant"})}
-function startEditor(id=null,copy=false){const x=id?db.items.find(v=>v.id===id):null;if(id&&!x)return;returnPage=["home","stock","shopping"].includes(activePage)?activePage:"stock";editingId=copy?null:x?.id||null;$("item-form").reset();$("item-name").value=x?.name||"";$("item-category").value=x?.category||"食品";$("item-quantity").value=x?.quantity??1;$("item-unit").value=x?.unit||"個";$("item-location").value=x?.location||"";$("item-expiry").value=copy?"":x?.expiry||"";$("item-minimum").value=copy?"":x?.minimum??"";$("item-memo").value=x?.memo||"";$("editor-title").textContent=copy?"備蓄品の複製":x?"備蓄品の編集":"備蓄品の登録";$("item-delete").hidden=!x||copy;$("copy-note").hidden=!copy;setDraft("item",x?.photoId||"");page("editor")}
+let replenishId=null,replenishReturn="stock";
+function lotRows(){
+ return Array.from($("rolling-lot-rows").querySelectorAll(".lot-row")).map(el=>{
+  const input=el.querySelector(".lot-qty"),qty=input.value===""?NaN:Number(input.value);
+  return {quantity:qty,expiry:el.querySelector(".lot-expiry").value};
+ });
+}
+function summarizeEditorLots(){
+ const rows=lotRows(),valid=rows.every(x=>validQty(x.quantity)&&(x.expiry===""||validDay(x.expiry)));
+ const total=rows.reduce((a,b)=>a+b.quantity,0);
+ $("rolling-total").textContent=valid&&validQty(total)?"合計 "+total:"数量を確認";
+}
+function addLotRow(row={quantity:1,expiry:""}){
+ const root=$("rolling-lot-rows");if(root.children.length>=200){toast("期限の内訳は200件までです");return}
+ const el=document.createElement("div");el.className="lot-row";
+ el.innerHTML='<div><span class="lot-label">数量</span><input class="lot-qty" type="number" min="0" max="999999" step="1" inputmode="numeric" required aria-label="期限別の数量" value="'+row.quantity+'"></div><div><span class="lot-label">期限（任意）</span><input class="lot-expiry" type="date" min="1900-01-01" max="9999-12-31" aria-label="期限別の期限" value="'+esc(row.expiry)+'"></div><button type="button" class="secondary neutral lot-remove" aria-label="この期限の在庫を削除">×</button>';
+ el.querySelector(".lot-remove").onclick=()=>{el.remove();summarizeEditorLots()};
+ for(const field of el.querySelectorAll("input"))field.oninput=summarizeEditorLots;
+ root.append(el);summarizeEditorLots();
+}
+function setRollingEditor(enabled,rows=[]){
+ $("item-rolling").value=enabled?"rolling":"normal";
+ $("item-quantity-wrap").hidden=enabled;$("item-quantity").disabled=enabled;
+ $("item-expiry-wrap").hidden=enabled;$("item-expiry").disabled=enabled;
+ $("rolling-lots-editor").hidden=!enabled;
+ $("rolling-lot-rows").innerHTML="";
+ if(enabled){for(const row of rows)addLotRow(row);summarizeEditorLots()}
+}
+$("item-rolling").onchange=()=>{
+ const enabled=$("item-rolling").value==="rolling";
+ if(enabled){const q=$("item-quantity").value,amount=Number(q),date=$("item-expiry").value;if(q===""||!validQty(amount)||(date!==""&&!validDay(date))){$("item-rolling").value="normal";toast("先に数量・期限を確認してください");return}setRollingEditor(true,amount?[{quantity:amount,expiry:date}]:[])}
+ else{const raw=lotRows();if(raw.some(x=>!validQty(x.quantity)||(x.expiry!==""&&!validDay(x.expiry)))){$("item-rolling").value="rolling";toast("期限別の数量を確認してください");return}
+ const rows=mergeLots(raw),summary=lotSummary(rows);if(rows.length>1||!validQty(summary.quantity)){$("item-rolling").value="rolling";toast("期限が異なる在庫は通常備蓄へまとめられません");return}
+ $("item-quantity").value=summary.quantity;$("item-expiry").value=summary.expiry;setRollingEditor(false)}
+};
+$("rolling-add-lot").onclick=()=>addLotRow();
+function startReplenish(id){
+ const x=db.items.find(v=>v.id===id);if(!isRolling(x)||x.quantity>=999999)return;
+ replenishId=id;replenishReturn=["home","stock","shopping"].includes(activePage)?activePage:"stock";
+ $("replenish-form").reset();$("replenish-name").textContent=x.name;
+ $("replenish-current").textContent="現在 "+x.quantity+" "+x.unit+(x.minimum!==null?" / 最低 "+x.minimum+" "+x.unit:"");
+ $("replenish-qty").max=String(999999-x.quantity);$("replenish-qty").value=Math.min(999999-x.quantity,isLow(x)?x.minimum-x.quantity:1);
+ $("replenish-unit").textContent=x.unit;$("replenish-expiry").value="";page("replenish");
+}
+function cancelReplenish(){replenishId=null;page(replenishReturn)}
+$("replenish-form").onsubmit=e=>{
+ e.preventDefault();const x=db.items.find(v=>v.id===replenishId);if(!isRolling(x))return;
+ const qty=Number($("replenish-qty").value),expiry=$("replenish-expiry").value;
+ if(!validQty(qty)||qty<1||!validQty(x.quantity+qty)||(expiry!==""&&!validDay(expiry))){toast("補充数量・期限を確認してください");return}
+ const lots=mergeLots([...x.lots,{quantity:qty,expiry}]);if(lots.length>200){toast("期限の内訳は200件までです");return}
+ const item={...x,...lotSummary(lots),lots,updatedAt:iso()};
+ if(commit({...db,items:db.items.map(v=>v.id===x.id?item:v)})){const dest=replenishReturn;replenishId=null;renderAll();page(dest);toast("補充を記録しました");maybeNotify()}
+};
+function page(id,scroll=true){const pages=["home","stock","editor","replenish","shopping","maintenance","device-editor","device-log","settings"];if(!pages.includes(id))return;activePage=id;for(const v of pages)$("page-"+v).hidden=v!==id;document.querySelectorAll("#nav button").forEach(b=>{const group=id==="editor"?returnPage:id==="replenish"?replenishReturn:["device-editor","device-log"].includes(id)?"maintenance":id,match=b.dataset.page===group;b.classList.toggle("active",match);if(match)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(id==="home")renderHome();if(id==="stock"){renderFilters();renderStock()}if(id==="shopping")renderShopping();if(id==="maintenance")renderMaintenance();if(id==="settings"){$("alert-days").value=String(db.settings.alertDays);renderReviewSettings();notificationStatus()}document.body.dataset.bosaiPage=id;document.dispatchEvent(new Event("bosai-page-change"));if(scroll)window.scrollTo({top:0,behavior:"instant"})}
+function startEditor(id=null,copy=false){const x=id?db.items.find(v=>v.id===id):null;if(id&&!x)return;returnPage=["home","stock","shopping"].includes(activePage)?activePage:"stock";editingId=copy?null:x?.id||null;$("item-form").reset();$("item-name").value=x?.name||"";$("item-category").value=x?.category||"食品";$("item-quantity").value=x?.quantity??1;$("item-unit").value=x?.unit||"個";$("item-location").value=x?.location||"";$("item-expiry").value=copy?"":x?.expiry||"";$("item-minimum").value=copy?"":x?.minimum??"";setRollingEditor(isRolling(x),isRolling(x)?(copy?(x.quantity?[{quantity:x.quantity,expiry:""}]:[]):mergeLots(x.lots)):[]);$("item-memo").value=x?.memo||"";$("editor-title").textContent=copy?"備蓄品の複製":x?"備蓄品の編集":"備蓄品の登録";$("item-delete").hidden=!x||copy;$("copy-note").hidden=!copy;setDraft("item",x?.photoId||"");page("editor")}
 function cancelEditor(){editingId=null;setDraft("item");page(returnPage)}
-$("item-form").addEventListener("submit",async e=>{e.preventDefault();if(busy||draft.loading){toast("処理中です");return}const old=db.items.find(x=>x.id===editingId);const now=iso(),v=k=>$("item-"+k).value.trim(),item={id:old?.id||uid(),name:v("name"),category:v("category"),quantity:Number(v("quantity")),unit:v("unit"),location:v("location"),expiry:v("expiry"),minimum:v("minimum")===""?null:Number(v("minimum")),memo:v("memo"),photoId:draft.ref,createdAt:old?.createdAt||now,updatedAt:now};if(v("quantity")===""||!validItem(item)){toast("品名・数値・日付を確認してください");return}busy=true;let newId="";try{const p=await preparePhoto();newId=p.newId;item.photoId=p.id;if(commit({...db,items:old?db.items.map(x=>x.id===old.id?item:x):[...db.items,item]})){editingId=null;setDraft("item");renderAll();page(returnPage==="home"?"stock":returnPage);toast(old?"備蓄品を更新しました":"備蓄品を登録しました");if(old?.photoId!==item.photoId)cleanupPhoto(old?.photoId);maybeNotify()}else cleanupPhoto(newId)}catch(err){cleanupPhoto(newId);toast("保存できませんでした："+(err.message||"写真保存エラー"))}finally{busy=false}});
+$("item-form").addEventListener("submit",async e=>{e.preventDefault();if(busy||draft.loading){toast("処理中です");return}const old=db.items.find(x=>x.id===editingId);const now=iso(),v=k=>$("item-"+k).value.trim(),item={id:old?.id||uid(),name:v("name"),category:v("category"),quantity:Number(v("quantity")),unit:v("unit"),location:v("location"),expiry:v("expiry"),minimum:v("minimum")===""?null:Number(v("minimum")),memo:v("memo"),photoId:draft.ref,createdAt:old?.createdAt||now,updatedAt:now};if($("item-rolling").value==="rolling"){
+ const raw=lotRows();if(raw.some(x=>!validQty(x.quantity)||(x.expiry!==""&&!validDay(x.expiry)))){toast("期限別の数量・期限を確認してください");return}
+ const lots=mergeLots(raw);Object.assign(item,{rolling:true,lots,...lotSummary(lots)});
+ }else if(v("quantity")===""){toast("数量を確認してください");return}
+ if(!validItem(item)){toast("品名・数値・日付を確認してください");return}busy=true;let newId="";try{const p=await preparePhoto();newId=p.newId;item.photoId=p.id;if(commit({...db,items:old?db.items.map(x=>x.id===old.id?item:x):[...db.items,item]})){editingId=null;setDraft("item");renderAll();page(returnPage==="home"?"stock":returnPage);toast(old?"備蓄品を更新しました":"備蓄品を登録しました");if(old?.photoId!==item.photoId)cleanupPhoto(old?.photoId);maybeNotify()}else cleanupPhoto(newId)}catch(err){cleanupPhoto(newId);toast("保存できませんでした："+(err.message||"写真保存エラー"))}finally{busy=false}});
 $("item-delete").onclick=()=>{const old=db.items.find(x=>x.id===editingId);if(!old||!confirm("この備蓄品を削除しますか？"))return;if(commit({...db,items:db.items.filter(x=>x.id!==editingId)})){editingId=null;setDraft("item");cleanupPhoto(old.photoId);renderAll();page(returnPage);toast("削除しました")}};
-function useItem(id){const x=db.items.find(v=>v.id===id);if(!x||x.quantity<1)return;if(!confirm(x.name+" を1"+x.unit+"使用済みにしますか？"))return;if(commit({...db,items:db.items.map(v=>v.id===id?{...v,quantity:v.quantity-1,updatedAt:iso()}:v)})){renderAll();toast("在庫を更新しました")}}
+function useItem(id){
+ const x=db.items.find(v=>v.id===id);if(!x||x.quantity<1)return;
+ let updated={...x,quantity:x.quantity-1,updatedAt:iso()};
+ if(isRolling(x)){
+  const rows=mergeLots(x.lots),first=rows[0];if(!first)return;
+  const date=first.expiry?dateLabel(first.expiry):"期限未設定";
+  if(!confirm(x.name+"（"+date+"）の在庫を1"+x.unit+"減らしますか？"+(first.expiry&&first.expiry<localDay()?"\n期限超過品です。廃棄等による数量の減少を記録します。":"")))return;
+  const lots=mergeLots([{...first,quantity:first.quantity-1},...rows.slice(1)]);
+  updated={...updated,lots,...lotSummary(lots)};
+ }else if(!confirm(x.name+" を1"+x.unit+"使用済みにしますか？"))return;
+ if(commit({...db,items:db.items.map(v=>v.id===id?updated:v)})){renderAll();toast("在庫を更新しました");maybeNotify()}
+}
 function clearFilters(){filterStatus="all";$("search").value="";$("filter-category").value="";$("filter-location").value=""}
 document.addEventListener("click",e=>{if(busy){e.preventDefault();e.stopImmediatePropagation()}},true);
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(busy){e.preventDefault();return}if(handleExtensionClick(b))return;if(b.dataset.copy){startEditor(b.dataset.copy,true);return}if(b.hasAttribute("data-add")){startEditor();return}if(b.hasAttribute("data-cancel")){cancelEditor();return}if(b.dataset.edit){startEditor(b.dataset.edit);return}if(b.dataset.use){useItem(b.dataset.use);return}if(b.dataset.filter){clearFilters();filterStatus=b.dataset.filter;page("stock");return}if(b.dataset.category){clearFilters();$("filter-category").value=b.dataset.category;page("stock");return}if(b.dataset.status){filterStatus=b.dataset.status;renderFilters();renderStock();return}if(b.dataset.page){if(["editor","device-editor","device-log"].includes(activePage)&&!confirm("保存していない入力内容を破棄しますか？"))return;editingId=null;deviceEditing=null;logId=null;if(["editor","device-editor"].includes(activePage))setDraft(draft.prefix);if(b.dataset.page==="stock")clearFilters();page(b.dataset.page);return}if(b.dataset.removeShopping){if(confirm("買い物メモを削除しますか？")){if(commit({...db,shopping:db.shopping.filter(x=>x.id!==b.dataset.removeShopping)}))renderShopping()}return}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(busy){e.preventDefault();return}if(handleExtensionClick(b))return;if(b.dataset.copy){startEditor(b.dataset.copy,true);return}if(b.hasAttribute("data-add")){startEditor();return}if(b.hasAttribute("data-cancel")){cancelEditor();return}if(b.dataset.edit){startEditor(b.dataset.edit);return}if(b.dataset.use){useItem(b.dataset.use);return}if(b.dataset.replenish){startReplenish(b.dataset.replenish);return}if(b.hasAttribute("data-replenish-cancel")){cancelReplenish();return}if(b.dataset.filter){clearFilters();filterStatus=b.dataset.filter;page("stock");return}if(b.dataset.category){clearFilters();$("filter-category").value=b.dataset.category;page("stock");return}if(b.dataset.status){filterStatus=b.dataset.status;renderFilters();renderStock();return}if(b.dataset.page){if(["editor","replenish","device-editor","device-log"].includes(activePage)&&!confirm("保存していない入力内容を破棄しますか？"))return;editingId=null;replenishId=null;deviceEditing=null;logId=null;if(["editor","device-editor"].includes(activePage))setDraft(draft.prefix);if(b.dataset.page==="stock")clearFilters();page(b.dataset.page);return}if(b.dataset.removeShopping){if(confirm("買い物メモを削除しますか？")){if(commit({...db,shopping:db.shopping.filter(x=>x.id!==b.dataset.removeShopping)}))renderShopping()}return}});
 $("search").oninput=renderStock;for(const id of ["filter-category","filter-location","sort-stock"])$(id).onchange=renderStock;
 $("shopping-form").onsubmit=e=>{e.preventDefault();const name=$("shopping-name").value.trim();if(!name)return;const now=iso();if(commit({...db,shopping:[...db.shopping,{id:uid(),name,done:false,createdAt:now,updatedAt:now}]})){ $("shopping-name").value="";renderShopping();toast("買い物リストに追加しました")}};
 $("shopping-list").addEventListener("change",e=>{const id=e.target.dataset.check;if(!id)return;if(!commit({...db,shopping:db.shopping.map(x=>x.id===id?{...x,done:e.target.checked,updatedAt:iso()}:x)}))renderShopping();else renderShopping()});
@@ -242,7 +361,7 @@ let photoDBPromise=null, busy=false, draft={ref:"",data:"",generation:0,prefix:"
 function openPhotos(){
  if(!globalThis.indexedDB)return Promise.reject(Error("写真保存に未対応"));
  if(!photoDBPromise)photoDBPromise=new Promise((resolve,reject)=>{
-  const r=indexedDB.open(TEST?"bosai-stock-test-v122-photos":"bosai-stock-photos",1);
+  const r=indexedDB.open(TEST?"bosai-stock-test-v123-photos":"bosai-stock-photos",1);
   r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains("photos"))r.result.createObjectStore("photos")};
   r.onsuccess=()=>resolve(r.result);r.onerror=()=>{photoDBPromise=null;reject(r.error)};
   r.onblocked=()=>{photoDBPromise=null;reject(Error("写真データベースが使用中です"))};
@@ -414,7 +533,7 @@ renderAll();page("home",false);hydratePhotos();
 <script>
 (()=>{
 'use strict';
-// U LAB alert-priority module / BOSAI STOCK V1.2.2 test
+// U LAB alert-priority module / BOSAI STOCK V1.2.3
 const prefNames=['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
 const regionGroups=[['北海道'],prefNames.slice(1,7),prefNames.slice(7,14),prefNames.slice(14,23),prefNames.slice(23,30),prefNames.slice(30,35),prefNames.slice(35,39),prefNames.slice(39,47)];
 const kumamotoCities={
@@ -422,7 +541,7 @@ const kumamotoCities={
  '43202':'八代市','43203':'人吉市','43204':'荒尾市','43205':'水俣市','43206':'玉名市','43208':'山鹿市','43210':'菊池市','43211':'宇土市','43212':'上天草市','43213':'宇城市','43214':'阿蘇市','43215':'天草市','43216':'合志市',
  '43348':'美里町','43364':'玉東町','43367':'南関町','43368':'長洲町','43369':'和水町','43403':'大津町','43404':'菊陽町','43423':'南小国町','43424':'小国町','43425':'産山村','43428':'高森町','43432':'西原村','43433':'南阿蘇村','43441':'御船町','43442':'嘉島町','43443':'益城町','43444':'甲佐町','43447':'山都町','43468':'氷川町','43482':'芦北町','43484':'津奈木町','43501':'錦町','43505':'多良木町','43506':'湯前町','43507':'水上村','43510':'相良村','43511':'五木村','43512':'山江村','43513':'球磨村','43514':'あさぎり町','43531':'苓北町'
 };
-const locKey='bosai-stock-test-location-v122';
+const locKey='bosai-stock-test-location-v123';
 const locEl=id=>document.getElementById(id);
 const locationTTL={gps:30*60000,manual:120*60000};
 const scaleText={10:'1',20:'2',30:'3',40:'4',45:'5弱',46:'5弱以上（推定・未取得）',50:'5強',55:'6弱',60:'6強',70:'7'};
